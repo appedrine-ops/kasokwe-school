@@ -165,7 +165,7 @@ window.FIELDS=[
   "group": "Academics",
   "label": "Advanced Level (S5\u2013S6)",
   "kind": "text",
-  "default": ""
+  "default": "ask the school office"
  },
  {
   "key": "f22",
@@ -214,84 +214,84 @@ window.FIELDS=[
   "group": "Admissions",
   "label": "(Confirm requirements)",
   "kind": "text",
-  "default": ""
+  "default": "Please confirm current requirements with the school office."
  },
  {
   "key": "f29",
   "group": "Admissions",
   "label": "S1\u2013S4: Day",
   "kind": "text",
-  "default": ""
+  "default": "Contact the school office"
  },
  {
   "key": "f30",
   "group": "Admissions",
   "label": "S1\u2013S4: Boarding",
   "kind": "text",
-  "default": ""
+  "default": "Contact the school office"
  },
  {
   "key": "f31",
   "group": "Admissions",
   "label": "S5\u2013S6: Day",
   "kind": "text",
-  "default": ""
+  "default": "Contact the school office"
  },
  {
   "key": "f32",
   "group": "Admissions",
   "label": "S5\u2013S6: Boarding",
   "kind": "text",
-  "default": ""
+  "default": "Contact the school office"
  },
  {
   "key": "f33",
   "group": "Admissions",
   "label": "Other charges, payment options and bursaries (details)",
   "kind": "text",
-  "default": ""
+  "default": "ask the school office"
  },
  {
   "key": "f34",
   "group": "Calendar",
   "label": "Visiting days, parents' meetings and exam dates (add school events)",
   "kind": "text",
-  "default": ""
+  "default": "the school office will share these each term."
  },
  {
   "key": "f35",
   "group": "School Life",
   "label": "Sports",
   "kind": "text",
-  "default": ""
+  "default": "We encourage learners to take part in sport, teamwork and healthy competition. Ask us about this term's games."
  },
  {
   "key": "f36",
   "group": "School Life",
   "label": "Clubs & Culture",
   "kind": "text",
-  "default": ""
+  "default": "We encourage learners to build talent and confidence through clubs and cultural activities. Ask us which clubs are running."
  },
  {
   "key": "f37",
   "group": "School Life",
   "label": "Science & ICT",
   "kind": "text",
-  "default": ""
+  "default": "Contact the school to learn about practical science lessons and computer learning."
  },
  {
   "key": "f38",
   "group": "School Life",
   "label": "Library",
   "kind": "text",
-  "default": ""
+  "default": "We encourage a strong reading and study culture. Ask us about books and study times."
  },
  {
   "key": "f39",
   "group": "School Life",
   "label": "Welfare",
   "kind": "text",
-  "default": ""
+  "default": "The safety and wellbeing of learners matter to us. Ask the office about meals, accommodation and health support."
  },
  {
   "key": "founders",
@@ -347,63 +347,63 @@ window.FIELDS=[
   "group": "News",
   "label": "News item 1: date",
   "kind": "text",
-  "default": ""
+  "default": "December 2026"
  },
  {
   "key": "f46",
   "group": "News",
   "label": "News item 1: headline",
   "kind": "text",
-  "default": ""
+  "default": "Admissions enquiries for 2027"
  },
  {
   "key": "f47",
   "group": "News",
   "label": "News item 1: story",
   "kind": "long",
-  "default": ""
+  "default": "Parents and guardians are welcome to ask about places for the 2027 school year."
  },
  {
   "key": "f48",
   "group": "News",
   "label": "News item 2: date",
   "kind": "text",
-  "default": ""
+  "default": "1 February 2027"
  },
  {
   "key": "f49",
   "group": "News",
   "label": "News item 2: headline",
   "kind": "text",
-  "default": ""
+  "default": "Term One begins"
  },
  {
   "key": "f50",
   "group": "News",
   "label": "News item 2: story",
   "kind": "long",
-  "default": ""
+  "default": "Term One opens on Monday, 1 February 2027, according to the national school calendar."
  },
  {
   "key": "f51",
   "group": "News",
   "label": "News item 3: date",
   "kind": "text",
-  "default": ""
+  "default": "February 2027"
  },
  {
   "key": "f52",
   "group": "News",
   "label": "News item 3: headline",
   "kind": "text",
-  "default": ""
+  "default": "New learners report"
  },
  {
   "key": "f53",
   "group": "News",
   "label": "News item 3: story",
   "kind": "long",
-  "default": ""
+  "default": "New Senior One learners report on 15 February and new Senior Five learners on 22 February."
  },
  {
   "key": "f54",
@@ -417,35 +417,35 @@ window.FIELDS=[
   "group": "Parents",
   "label": "Is the school day or boarding?",
   "kind": "text",
-  "default": ""
+  "default": "Please contact the school office to ask about day and boarding places."
  },
  {
   "key": "f56",
   "group": "Parents",
   "label": "What uniform and items are needed?",
   "kind": "text",
-  "default": ""
+  "default": "Please ask the school office for the current uniform and requirements list."
  },
  {
   "key": "f57",
   "group": "Parents",
   "label": "Are there bursaries?",
   "kind": "text",
-  "default": ""
+  "default": "Please ask the school office about any available support with fees."
  },
  {
   "key": "f58",
   "group": "Contacts",
   "label": "Village, sub-county or landmark",
   "kind": "text",
-  "default": ""
+  "default": "Contact us for directions"
  },
  {
   "key": "f59",
   "group": "Contacts",
   "label": "Office days and hours",
   "kind": "text",
-  "default": ""
+  "default": "Please contact the school before visiting"
  },
  {
   "key": "video",
