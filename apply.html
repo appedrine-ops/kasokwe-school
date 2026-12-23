@@ -17,13 +17,14 @@ button,.btn{display:block;width:100%;border:0;border-radius:30px;padding:14px;ma
 <fieldset><legend>Learner's details</legend>
 <label class=""><span>Full name *</span><input id="name" type="text" required></label><label class=""><span>Date of birth *</span><input id="dob" type="date" required></label><label class=""><span>Sex *</span><select id="sex" required><option value="">Choose…</option><option>Female</option><option>Male</option></select></label><label class=""><span>Class applying for *</span><select id="cls" required><option value="">Choose…</option><option>Senior One</option><option>Senior Two</option><option>Senior Three</option><option>Senior Four</option><option>Senior Five</option><option>Senior Six</option></select></label><label class=""><span>Section *</span><select id="section" required><option value="">Choose…</option><option>Day</option><option>Boarding</option></select></label></fieldset>
 <fieldset><legend>Previous school</legend>
-<label class=""><span>Name of previous school *</span><input id="school" type="text" required></label><label class=""><span>PLE or UCE results (if available)</span><input id="results" type="text"></label></fieldset>
+<label class=""><span>Name of previous school *</span><input id="school" type="text" required></label><label class=""><span>PLE or UCE results (if available)</span><input id="results" type="text"></label><label class="full"><span>Photo of results slip (optional)</span><input id="photo" type="file" accept="image/*"></label>
+<p id="up" role="status">Take a clear photo, or choose one from your gallery. Only the school administrator can view it.</p></fieldset>
 <fieldset><legend>Parent or guardian</legend>
 <label class=""><span>Full name *</span><input id="parent" type="text" required></label><label class=""><span>Relationship to learner *</span><input id="relation" type="text" required></label><label class=""><span>Phone number *</span><input id="phone" type="tel" required></label><label class=""><span>Village / address *</span><input id="address" type="text" required></label>
-<label class="agree"><input type="checkbox" required><span>I am the parent or guardian, or have their permission, and agree to send these details to the school.</span></label></fieldset>
+<label class="agree"><input type="checkbox" required><span>I am the parent or guardian, or have their permission, and agree to send these details and any results photo to the school.</span></label></fieldset>
 <button class="wa" value="wa">Send on WhatsApp</button>
 <button class="mail" value="mail">Send by email</button>
-<p id="msg" role="status">After tapping, press send in WhatsApp or your email app. Nothing is stored on this website.</p>
+<p id="msg" role="status">After tapping, press send in WhatsApp or your email app. Only the results photo, if you add one, is stored for the school.</p>
 <a class="btn pdf" href="application-form.pdf" download>Download blank form (PDF)</a>
 </form></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
@@ -32,11 +33,34 @@ const SCHOOL={email:'kchsd2021@gmail.com',whatsapp:'256769222862'};
 (async()=>{const c=window.CONFIG||{};if(!c.url||!window.supabase)return;
 const r=await supabase.createClient(c.url,c.key).from('content').select('key,value').in('key',['email','whatsapp']);
 (r.data||[]).forEach(x=>{if(x.value)SCHOOL[x.key]=x.value})})().catch(()=>{});
+// always a valid school number, so WhatsApp opens the school's chat and not a contact list
+function waNumber(){const n=String(SCHOOL.whatsapp).split('/')[0].replace(/\D/g,'').replace(/^0/,'256');return /^256\d{9}$/.test(n)?n:'256769222862'}
+let ref='',busy=false;
+const msg=t=>document.getElementById('up').textContent=t;
+async function shrink(file){
+  const img=await createImageBitmap(file),k=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.75));
+}
+document.getElementById('photo').addEventListener('change',async e=>{
+  const file=e.target.files[0];ref='';if(!file)return;
+  busy=true;msg('Uploading photo…');
+  try{
+    const id='KCHS-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    const db=supabase.createClient(CONFIG.url,CONFIG.key);
+    const r=await db.storage.from('results').upload(id+'.jpg',await shrink(file),{contentType:'image/jpeg'});
+    if(r.error)throw r.error;
+    ref=id;msg('Photo uploaded. Reference: '+id+'. Now send the form.');
+  }catch(err){msg('The photo did not upload. Send the form, then attach the photo in WhatsApp.')}
+  busy=false;
+});
 document.getElementById('apply').addEventListener('submit',e=>{
   e.preventDefault();
-  const rows=[...e.target.querySelectorAll('input:not([type=checkbox]),select')].map(el=>el.closest('label').querySelector('span').textContent.replace(' *','')+': '+(el.value.trim()||'-'));
+  const rows=[...e.target.querySelectorAll('input:not([type=checkbox]):not([type=file]),select')].map(el=>el.closest('label').querySelector('span').textContent.replace(' *','')+': '+(el.value.trim()||'-'));
+  if(busy){msg('Please wait, the photo is still uploading.');return}
+  if(ref)rows.push('Results photo reference: '+ref);
   const text=encodeURIComponent('APPLICATION 2027\n\n'+rows.join('\n'));
   if(e.submitter&&e.submitter.value==='mail')location.href='mailto:'+SCHOOL.email.split('/')[0].trim()+'?subject=Application%202027&body='+text;
-  else location.href='https://wa.me/'+SCHOOL.whatsapp.replace(/\D/g,'').replace(/^0/,'256')+'?text='+text;
+  else location.href='https://wa.me/'+waNumber()+'?text='+text;
 });
 </script></body></html>

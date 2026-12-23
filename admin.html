@@ -57,9 +57,23 @@ async function open_(){
     }
   }
   form.append(make('div',{id:'bar'},make('button',{textContent:'Save changes'})));
+  await results(form).catch(()=>{});
   form.hidden=false;$('login').hidden=true;$('out').hidden=false;say('');
 }
 
+async function results(form){
+  const box=make('details',{},make('summary',{textContent:'Uploaded results'}));form.prepend(box);
+  const {data,error}=await db.storage.from('results').list('',{limit:200,sortBy:{column:'created_at',order:'desc'}});
+  if(error){box.append(make('p',{textContent:'Could not load: '+error.message}));return}
+  if(!data.length)box.append(make('p',{textContent:'No results uploaded yet.'}));
+  for(const f of data){
+    const view=make('button',{type:'button',textContent:'View'}),del=make('button',{type:'button',textContent:'Delete'});
+    const row=make('p',{},f.name.replace('.jpg','')+' ('+new Date(f.created_at).toLocaleDateString('en-GB')+') ',view,' ',del);
+    view.onclick=async()=>{const r=await db.storage.from('results').createSignedUrl(f.name,300);r.error?say(r.error.message):location.href=r.data.signedUrl};
+    del.onclick=async()=>{if(!confirm('Delete this results photo?'))return;const r=await db.storage.from('results').remove([f.name]);r.error?say(r.error.message):row.remove()};
+    box.append(row);
+  }
+}
 // shrink phone photos before upload to save storage and visitors' data
 async function shrink(file){
   const bmp=await createImageBitmap(file),k=Math.min(1,1200/Math.max(bmp.width,bmp.height));

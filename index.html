@@ -267,7 +267,7 @@ const badge=document.getElementById('badge').src;
 document.getElementById('heroBadge').src=badge;
 const icon=document.createElement('link');icon.rel='icon';icon.href=badge;document.head.appendChild(icon);
 document.getElementById('year').textContent=new Date().getFullYear();
-function waRow(){const n=SCHOOL.whatsapp.replace(/\D/g,'').replace(/^0/,'256');if(!n)return;document.getElementById('waLink').href='https://wa.me/'+n;document.getElementById('waNum').textContent=n.replace(/^256/,'0')}
+function waRow(){let n=String(SCHOOL.whatsapp).split('/')[0].replace(/\D/g,'').replace(/^0/,'256');if(!/^256\d{9}$/.test(n))n='256769222862';SCHOOL.whatsapp=n;document.getElementById('waLink').href='https://wa.me/'+n;document.getElementById('waNum').textContent=n.replace(/^256/,'0')}
 function show(data){
   for(let [key,value] of Object.entries(data)){
     if(!key.startsWith('photo_')&&key!=='video')value=String(value).replace(/(?![©®™])\p{Extended_Pictographic}|[\u200D\uFE0F]/gu,'').replace(/ {2,}/g,' ').trim();
