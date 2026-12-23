@@ -1,0 +1,499 @@
+window.FIELDS=[
+ {
+  "key": "notice",
+  "group": "Home",
+  "label": "Announcement banner",
+  "kind": "text",
+  "default": "Term One 2027 opens Monday, 1 February."
+ },
+ {
+  "key": "f2",
+  "group": "Home",
+  "label": "Introduction under the welcome heading",
+  "kind": "text",
+  "default": "A community secondary school in Kaliro, Uganda, serving learners from Senior One to Senior Six."
+ },
+ {
+  "key": "phone",
+  "group": "Contacts",
+  "label": "School phone",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "email",
+  "group": "Contacts",
+  "label": "School email",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "whatsapp",
+  "group": "Contacts",
+  "label": "WhatsApp number (digits only, starting 256)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f3",
+  "group": "About",
+  "label": "Head Teacher's message",
+  "kind": "long",
+  "default": "Welcome to Kasokwe Community High School. We aim to give every learner a safe, supportive place to grow academically, socially and personally, in partnership with parents and our community."
+ },
+ {
+  "key": "f4",
+  "group": "About",
+  "label": "Our Vision",
+  "kind": "long",
+  "default": "A community where every learner discovers their strengths and is ready for a brighter future."
+ },
+ {
+  "key": "f5",
+  "group": "About",
+  "label": "Our Mission",
+  "kind": "long",
+  "default": "To provide quality, inclusive secondary education that builds knowledge, skills and character."
+ },
+ {
+  "key": "f6",
+  "group": "About",
+  "label": "Our Values",
+  "kind": "long",
+  "default": "Discipline, respect, integrity, hard work and community service."
+ },
+ {
+  "key": "f7",
+  "group": "Academics",
+  "label": "Lower Secondary (S1\u2013S4)",
+  "kind": "long",
+  "default": "Competency-based curriculum leading to the Uganda Certificate of Education (UCE). Core subjects include English, Mathematics, Physics, Chemistry, Biology, History and Political Education, and Geography."
+ },
+ {
+  "key": "f8",
+  "group": "Academics",
+  "label": "Learner Support",
+  "kind": "long",
+  "default": "Class teachers, career guidance, counselling and extra help for learners who need it."
+ },
+ {
+  "key": "f9",
+  "group": "School Life",
+  "label": "Student Leadership",
+  "kind": "long",
+  "default": "Prefects and class representatives learn responsibility and service."
+ },
+ {
+  "key": "f10",
+  "group": "Calendar",
+  "label": "Term One opens",
+  "kind": "text",
+  "default": "1 February"
+ },
+ {
+  "key": "f11",
+  "group": "Calendar",
+  "label": "Term One closes",
+  "kind": "text",
+  "default": "30 April"
+ },
+ {
+  "key": "f12",
+  "group": "Calendar",
+  "label": "Term Two opens",
+  "kind": "text",
+  "default": "24 May"
+ },
+ {
+  "key": "f13",
+  "group": "Calendar",
+  "label": "Term Two closes",
+  "kind": "text",
+  "default": "20 August"
+ },
+ {
+  "key": "f14",
+  "group": "Calendar",
+  "label": "Term Three opens",
+  "kind": "text",
+  "default": "13 September"
+ },
+ {
+  "key": "f15",
+  "group": "Calendar",
+  "label": "Term Three closes",
+  "kind": "text",
+  "default": "3 December"
+ },
+ {
+  "key": "f16",
+  "group": "About",
+  "label": "Head Teacher's name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f17",
+  "group": "About",
+  "label": "Founded (year)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f18",
+  "group": "About",
+  "label": "Type (day / boarding, mixed / girls / boys)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f19",
+  "group": "About",
+  "label": "Registration (Ministry of Education registration number)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f20",
+  "group": "About",
+  "label": "UNEB centre number (centre number)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f21",
+  "group": "Academics",
+  "label": "Advanced Level (S5\u2013S6)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f22",
+  "group": "Academics",
+  "label": "Row 1: Year",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f23",
+  "group": "Academics",
+  "label": "Row 1: UCE summary",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f24",
+  "group": "Academics",
+  "label": "Row 1: UACE summary",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f25",
+  "group": "Academics",
+  "label": "Row 2: Year",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f26",
+  "group": "Academics",
+  "label": "Row 2: UCE summary",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f27",
+  "group": "Academics",
+  "label": "Row 2: UACE summary",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f28",
+  "group": "Admissions",
+  "label": "(Confirm requirements)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f29",
+  "group": "Admissions",
+  "label": "S1\u2013S4: Day",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f30",
+  "group": "Admissions",
+  "label": "S1\u2013S4: Boarding",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f31",
+  "group": "Admissions",
+  "label": "S5\u2013S6: Day",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f32",
+  "group": "Admissions",
+  "label": "S5\u2013S6: Boarding",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f33",
+  "group": "Admissions",
+  "label": "Other charges, payment options and bursaries (details)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f34",
+  "group": "Calendar",
+  "label": "Visiting days, parents' meetings and exam dates (add school events)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f35",
+  "group": "School Life",
+  "label": "Sports",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f36",
+  "group": "School Life",
+  "label": "Clubs & Culture",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f37",
+  "group": "School Life",
+  "label": "Science & ICT",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f38",
+  "group": "School Life",
+  "label": "Library",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f39",
+  "group": "School Life",
+  "label": "Welfare",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f40",
+  "group": "Leadership",
+  "label": "Head Teacher: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f41",
+  "group": "Leadership",
+  "label": "Deputy Head Teacher: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f42",
+  "group": "Leadership",
+  "label": "Director of Studies: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f43",
+  "group": "Leadership",
+  "label": "Chairperson, Board of Governors: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f44",
+  "group": "Leadership",
+  "label": "PTA Chairperson: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f45",
+  "group": "News",
+  "label": "News item 1: date",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f46",
+  "group": "News",
+  "label": "News item 1: headline",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f47",
+  "group": "News",
+  "label": "News item 1: story",
+  "kind": "long",
+  "default": ""
+ },
+ {
+  "key": "f48",
+  "group": "News",
+  "label": "News item 2: date",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f49",
+  "group": "News",
+  "label": "News item 2: headline",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f50",
+  "group": "News",
+  "label": "News item 2: story",
+  "kind": "long",
+  "default": ""
+ },
+ {
+  "key": "f51",
+  "group": "News",
+  "label": "News item 3: date",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f52",
+  "group": "News",
+  "label": "News item 3: headline",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f53",
+  "group": "News",
+  "label": "News item 3: story",
+  "kind": "long",
+  "default": ""
+ },
+ {
+  "key": "f54",
+  "group": "Parents",
+  "label": "Safeguarding lead: name and phone",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f55",
+  "group": "Parents",
+  "label": "Is the school day or boarding?",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f56",
+  "group": "Parents",
+  "label": "What uniform and items are needed?",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f57",
+  "group": "Parents",
+  "label": "Are there bursaries?",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f58",
+  "group": "Contacts",
+  "label": "Village, sub-county or landmark",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "f59",
+  "group": "Contacts",
+  "label": "Office days and hours",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "video",
+  "group": "Home",
+  "label": "Background video (file path or https link to an MP4)",
+  "kind": "text",
+  "default": "media/hero.mp4"
+ },
+ {
+  "key": "reporting",
+  "group": "Admissions",
+  "label": "Reporting dates",
+  "kind": "long",
+  "default": "new S1 on 15 February 2027; new S5 on 22 February 2027."
+ },
+ {
+  "key": "admissions_title",
+  "group": "Admissions",
+  "label": "Admissions heading",
+  "kind": "text",
+  "default": "Admissions 2027"
+ },
+ {
+  "key": "photo_campus",
+  "group": "Photos",
+  "label": "Campus photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_classroom",
+  "group": "Photos",
+  "label": "Classroom photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_laboratory",
+  "group": "Photos",
+  "label": "Laboratory photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_sports",
+  "group": "Photos",
+  "label": "Sports photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_culture",
+  "group": "Photos",
+  "label": "Culture photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_assembly",
+  "group": "Photos",
+  "label": "Assembly photo",
+  "kind": "photo",
+  "default": ""
+ }
+];

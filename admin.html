@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Website Admin | Kasokwe Community High School</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17243a}header{background:#082653;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:640px;margin:auto;padding:16px}label{display:block;font-weight:600;margin:14px 0 5px}input,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #c5d0e0;border-radius:8px;font:inherit}
+button{background:#ffc928;color:#082653;border:0;border-radius:24px;padding:11px 22px;font-weight:700;cursor:pointer}
+details{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
+#bar{position:sticky;bottom:0;background:#fff;padding:12px;text-align:center;box-shadow:0 -4px 15px #0001}img{max-width:160px;display:block;margin-bottom:6px}#msg{padding:0 16px;text-align:center;font-weight:600}
+</style></head><body>
+<header><strong>Website Admin</strong><button id="out" hidden>Sign out</button></header>
+<p id="msg" role="status"></p>
+<main>
+<form id="login" hidden><label for="email">Email</label><input id="email" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><p><button>Sign in</button></p></form>
+<form id="editor" hidden></form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="fields.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+let db,original={};
+const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+async function start(){
+  if(!CONFIG.url){say('Not set up yet: add your Supabase details to config.js (see SETUP.txt).');return}
+  db=supabase.createClient(CONFIG.url,CONFIG.key);
+  const {data}=await db.auth.getSession();
+  data.session?open_():($('login').hidden=false);
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();say('Signing in…');
+  const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('pw').value});
+  error?say(error.message):open_();
+};
+$('out').onclick=async()=>{await db.auth.signOut();location.reload()};
+
+async function open_(){
+  const admin=await db.rpc('is_admin');
+  if(!admin.data){say('This account is not an administrator.');$('out').hidden=false;$('login').hidden=true;return}
+  const {data,error}=await db.from('content').select('key,value');
+  if(error){say(error.message);return}
+  const saved=Object.fromEntries(data.map(x=>[x.key,x.value]));
+  const form=$('editor');form.replaceChildren();
+  const groups={};
+  for(const f of FIELDS){
+    if(!groups[f.group]){groups[f.group]=make('details',{},make('summary',{textContent:f.group}));form.append(groups[f.group])}
+    const value=saved[f.key]??f.default;original[f.key]=value;
+    const box=groups[f.group];
+    box.append(make('label',{textContent:f.label,htmlFor:'k_'+f.key}));
+    if(f.kind==='photo'){
+      const preview=make('img',{alt:'',src:value||'',hidden:!value});
+      const pick=make('input',{type:'file',accept:'image/*',id:'k_'+f.key});
+      pick.onchange=()=>upload(f.key,pick.files[0],preview);
+      box.append(preview,pick);
+    }else{
+      box.append(make(f.kind==='long'?'textarea':'input',{id:'k_'+f.key,value,rows:4}));
+    }
+  }
+  form.append(make('div',{id:'bar'},make('button',{textContent:'Save changes'})));
+  form.hidden=false;$('login').hidden=true;$('out').hidden=false;say('');
+}
+
+// shrink phone photos before upload to save storage and visitors' data
+async function shrink(file){
+  const bmp=await createImageBitmap(file),k=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+  const c=make('canvas',{width:bmp.width*k,height:bmp.height*k});c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.78));
+}
+async function upload(key,file,preview){
+  if(!file)return;say('Uploading photo…');
+  try{
+    const path=key+'-'+Date.now()+'.jpg';
+    const up=await db.storage.from('media').upload(path,await shrink(file),{contentType:'image/jpeg'});
+    if(up.error)throw up.error;
+    const url=db.storage.from('media').getPublicUrl(path).data.publicUrl;
+    const r=await db.from('content').upsert({key,value:url});
+    if(r.error)throw r.error;
+    preview.src=url;preview.hidden=false;say('Photo is now on the website.');
+  }catch(e){say('Upload failed: '+e.message)}
+}
+$('editor').onsubmit=async e=>{
+  e.preventDefault();
+  const rows=FIELDS.filter(f=>f.kind!=='photo').map(f=>({key:f.key,value:$('k_'+f.key).value.trim()})).filter(r=>r.value!==original[r.key]);
+  if(!rows.length){say('Nothing has changed.');return}
+  say('Saving…');
+  const {error}=await db.from('content').upsert(rows);
+  if(error){say('Not saved: '+error.message);return}
+  rows.forEach(r=>original[r.key]=r.value);say('Saved. Refresh the website to see the changes.');
+};
+start().catch(e=>say(e.message));
+</script></body></html>
