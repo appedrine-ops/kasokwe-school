@@ -77,6 +77,57 @@ details{background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:15px
 .table th{color:var(--navy)}
 @media(max-width:767px){.topbar .contact-mini{display:none!important}.section{padding:55px 0}.admission{padding:26px}.map-frame{height:300px}}
 .hero{overflow:hidden}.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#061d40e6,#061d4099 60%,#061d4055)}.hero-content{position:relative;z-index:1}.video-toggle{position:absolute;right:12px;bottom:12px;z-index:2;background:#0009;color:#fff;border:1px solid #fff8;border-radius:20px;padding:5px 14px;font-size:.8rem}
+
+:root{--navy:#062a55;--blue:#0b6db7;--sun:#ffd21f;--gold:#ffd21f;--cream:#fffaf0}
+body{line-height:1.7;background:#fff;overflow-x:hidden}
+h1,h2,h3{letter-spacing:-.01em}
+.topbar{background:linear-gradient(90deg,#062a55,#0b6db7)}
+.navbar{background:#fffffff2;backdrop-filter:blur(10px);border-bottom:3px solid var(--sun)}
+.notice{background:linear-gradient(90deg,#ffd21f,#ffe36b);text-align:center}
+header.hero{min-height:82vh;display:flex;align-items:center;text-align:center;background:linear-gradient(160deg,#062a55,#0b6db7 70%,#2c93d6)}
+.hero-shade{background:linear-gradient(180deg,#041d3d99,#062a5570 55%,#041d3dd9)}
+.sun{position:absolute;width:720px;height:720px;left:50%;top:150px;transform:translate(-50%,-50%);fill:var(--sun);opacity:.17;z-index:0;pointer-events:none}
+.rays{animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{padding:56px 18px 110px}
+#heroBadge{margin:0 auto 24px!important;border-radius:50%!important;width:178px!important;height:178px;object-fit:contain;padding:14px!important;box-shadow:0 0 0 7px #ffd21f,0 0 70px #ffd21f88}
+.hero .eyebrow{border:1px solid #ffd21f99;border-radius:30px;padding:6px 18px;background:#041d3d66}
+.hero h1{margin:20px auto;font-size:clamp(2.5rem,7vw,5rem);text-shadow:0 4px 25px #0006}
+.hero h1 span{display:block}
+.hero p{margin:0 auto}.hero .d-flex{justify-content:center}
+.btn-gold{box-shadow:0 8px 22px #ffd21f55}
+.quick{background:transparent!important;margin-top:-62px;position:relative;z-index:3}
+.quick a{border-bottom:4px solid var(--sun);transition:.25s;box-shadow:0 14px 35px #062a552b}
+.quick a:hover{transform:translateY(-6px)}
+.quick i{width:52px;height:52px;line-height:52px;border-radius:50%;margin:0 auto 9px;background:#e6f3fd;color:var(--blue)}
+.section{padding:90px 0}.soft-bg{background:var(--cream)}
+.section-label{color:var(--blue)}
+.section-title:after{content:"";display:block;width:70px;height:5px;border-radius:5px;background:var(--sun);margin:14px auto 0}
+.program-card{border-top:5px solid var(--blue);box-shadow:0 12px 35px #062a5514}
+.row>div:nth-child(3n+2)>.program-card{border-top-color:var(--sun)}
+.row>div:nth-child(3n)>.program-card{border-top-color:#07845c}
+.program-icon{background:linear-gradient(135deg,#0b6db7,#062a55);color:var(--sun);border-radius:50%}
+#about .col-lg-7{background:var(--cream);border-left:6px solid var(--sun);border-radius:20px;padding:28px}
+#about .col-lg-5{padding:28px}
+#about .feature-list li{border-bottom:1px dashed #c8d6e8;padding-bottom:10px}
+#admissions ol{list-style:none;padding:0;counter-reset:s}
+#admissions ol li{counter-increment:s;position:relative;padding:6px 0 14px 54px}
+#admissions ol li:before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--sun);display:grid;place-items:center;font-weight:800}
+.table{border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #062a5514}
+.table thead th{background:var(--navy);color:#fff}
+.news-card{border-left:5px solid var(--sun)}
+.photo{height:240px;background:linear-gradient(135deg,#d9ecfb,#fff3bf);box-shadow:0 10px 25px #062a551a}
+.photo img{transition:transform .5s}.photo:hover img{transform:scale(1.08)}
+details{border-left:4px solid var(--blue)}
+.contact-panel{background:linear-gradient(150deg,#062a55,#0b6db7)}
+.form-control,.form-select{padding:12px 14px;border-radius:12px}
+.cta{background:linear-gradient(120deg,#ffd21f,#ffb703);color:var(--navy);text-align:center;padding:65px 0}
+.cta h2{font-weight:800;font-size:clamp(1.9rem,5vw,3rem)}
+footer{padding:50px 0;border-top:5px solid var(--sun)}
+.soon{color:#7a8798;font-style:italic;font-weight:500}.contact-panel .soon{color:#cfe2f5}
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.js .rise.in{opacity:1;transform:none}
+@media(max-width:767px){.section{padding:62px 0}.photo{height:160px}.hero-content{padding:40px 16px 100px}#about .col-lg-7,#about .col-lg-5{padding:22px}}
+@media(prefers-reduced-motion:reduce){.rays{animation:none}}
+#about .col-lg-7{margin:0 8px;width:calc(100% - 16px)}@media(min-width:992px){#about .col-lg-7{width:calc(58.33% - 16px)}}
 </style>
 </head>
 <body>
@@ -90,7 +141,7 @@ details{background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:15px
 <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#academics">Academics</a></li><li class="nav-item"><a class="nav-link" href="#admissions">Admissions</a></li><li class="nav-item"><a class="nav-link" href="#calendar">Calendar</a></li><li class="nav-item"><a class="nav-link" href="#life">School Life</a></li><li class="nav-item"><a class="nav-link" href="#news">News</a></li><li class="nav-item"><a class="nav-link" href="#parents">Parents</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li></ul></div></div></nav>
 <div class="notice"><div class="container"><i class="fa-solid fa-bullhorn me-2"></i><span data-k="notice">Term One 2027 opens Monday, 1 February.</span> <a href="#admissions">Admissions enquiries</a></div></div>
 <main id="main">
-<header class="hero" id="home"><video aria-hidden="true" class="hero-video" loop="" muted="" playsinline="" preload="none"></video><div class="hero-shade"></div><button class="video-toggle" hidden="" type="button">Pause video</button><div class="container hero-content">
+<header class="hero" id="home"><video aria-hidden="true" class="hero-video" loop="" muted="" playsinline="" preload="none"></video><div class="hero-shade"></div><svg class="sun" viewBox="-300 -300 600 600" aria-hidden="true"><g class="rays"><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(0)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(15)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(30)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(45)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(60)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(75)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(90)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(105)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(120)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(135)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(150)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(165)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(180)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(195)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(210)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(225)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(240)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(255)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(270)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(285)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(300)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(315)"/><path d="M-9 -150 L0 -290 L9 -150Z" transform="rotate(330)"/><path d="M-9 -150 L0 -225 L9 -150Z" transform="rotate(345)"/></g><circle r="140"/></svg><button class="video-toggle" hidden="" type="button">Pause video</button><div class="container hero-content">
 <img alt="Kasokwe Community High School badge: We Are Family" class="d-block bg-white rounded-4 p-2 mb-3" id="heroBadge" style="width:min(200px,55vw)"/>
 <div class="eyebrow">We Are Family</div>
 <h1>Welcome to <span>Kasokwe Community</span> High School</h1>
@@ -122,11 +173,11 @@ details{background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:15px
 </div></section>
 <section class="section" id="life"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Beyond the classroom</div><h2 class="section-title">School Life &amp; Facilities</h2></div>
-<div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-futbol"></i></div><h3>Sports</h3><p class="mb-0"><span class="todo" data-k="f35">[e.g. football, netball, athletics]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-masks-theater"></i></div><h3>Clubs &amp; Culture</h3><p class="mb-0"><span class="todo" data-k="f36">[e.g. debate, music, dance and drama, scouts]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-user-group"></i></div><h3>Student Leadership</h3><p class="mb-0" data-k="f9">Prefects and class representatives learn responsibility and service.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-flask"></i></div><h3>Science &amp; ICT</h3><p class="mb-0"><span class="todo" data-k="f37">[describe laboratories and computer room]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-book"></i></div><h3>Library</h3><p class="mb-0"><span class="todo" data-k="f38">[describe library and study times]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-bed"></i></div><h3>Welfare</h3><p class="mb-0"><span class="todo" data-k="f39">[meals, boarding, water, sanitation, first aid]</span></p></div></div></div><h3 class="h4 mt-5 mb-3">Gallery</h3><div class="row g-3"><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/campus.jpg<img alt="School campus" data-photo="campus" onerror="this.style.display='none'" onload="this.style.display=''" src="images/campus.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/classroom.jpg<img alt="Lesson in a classroom" data-photo="classroom" onerror="this.style.display='none'" onload="this.style.display=''" src="images/classroom.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/laboratory.jpg<img alt="Science practical" data-photo="laboratory" onerror="this.style.display='none'" onload="this.style.display=''" src="images/laboratory.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/sports.jpg<img alt="School sports" data-photo="sports" onerror="this.style.display='none'" onload="this.style.display=''" src="images/sports.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/culture.jpg<img alt="Music, dance and drama" data-photo="culture" onerror="this.style.display='none'" onload="this.style.display=''" src="images/culture.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<br/>images/assembly.jpg<img alt="School assembly" data-photo="assembly" onerror="this.style.display='none'" onload="this.style.display=''" src="images/assembly.jpg"/></div></div></div>
+<div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-futbol"></i></div><h3>Sports</h3><p class="mb-0"><span class="todo" data-k="f35">[e.g. football, netball, athletics]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-masks-theater"></i></div><h3>Clubs &amp; Culture</h3><p class="mb-0"><span class="todo" data-k="f36">[e.g. debate, music, dance and drama, scouts]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-user-group"></i></div><h3>Student Leadership</h3><p class="mb-0" data-k="f9">Prefects and class representatives learn responsibility and service.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-flask"></i></div><h3>Science &amp; ICT</h3><p class="mb-0"><span class="todo" data-k="f37">[describe laboratories and computer room]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-book"></i></div><h3>Library</h3><p class="mb-0"><span class="todo" data-k="f38">[describe library and study times]</span></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-bed"></i></div><h3>Welfare</h3><p class="mb-0"><span class="todo" data-k="f39">[meals, boarding, water, sanitation, first aid]</span></p></div></div></div><h3 class="h4 mt-5 mb-3">Gallery</h3><div class="row g-3"><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="School campus" data-photo="campus" onerror="this.style.display='none'" onload="this.style.display=''" src="images/campus.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="Lesson in a classroom" data-photo="classroom" onerror="this.style.display='none'" onload="this.style.display=''" src="images/classroom.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="Science practical" data-photo="laboratory" onerror="this.style.display='none'" onload="this.style.display=''" src="images/laboratory.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="School sports" data-photo="sports" onerror="this.style.display='none'" onload="this.style.display=''" src="images/sports.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="Music, dance and drama" data-photo="culture" onerror="this.style.display='none'" onload="this.style.display=''" src="images/culture.jpg"/></div></div><div class="col-6 col-md-4"><div class="photo">Photo coming soon<img alt="School assembly" data-photo="assembly" onerror="this.style.display='none'" onload="this.style.display=''" src="images/assembly.jpg"/></div></div></div>
 </div></section>
 <section class="section soft-bg" id="staff"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Our people</div><h2 class="section-title">Leadership &amp; Governance</h2></div>
-<div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">School leadership</caption><thead><tr><th scope="col">Role</th><th scope="col">Name</th></tr></thead><tbody><tr><td>Head Teacher</td><td><span class="todo" data-k="f40">[name]</span></td></tr><tr><td>Deputy Head Teacher</td><td><span class="todo" data-k="f41">[name]</span></td></tr><tr><td>Director of Studies</td><td><span class="todo" data-k="f42">[name]</span></td></tr><tr><td>Chairperson, Board of Governors</td><td><span class="todo" data-k="f43">[name]</span></td></tr><tr><td>PTA Chairperson</td><td><span class="todo" data-k="f44">[name]</span></td></tr></tbody></table></div>
+<div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">School leadership</caption><thead><tr><th scope="col">Role</th><th scope="col">Name</th></tr></thead><tbody><tr><td>Founder(s)</td><td><span class="todo" data-k="founders">[names]</span></td></tr><tr><td>Director(s)</td><td><span class="todo" data-k="directors">[names]</span></td></tr><tr><td>Head Teacher</td><td><span class="todo" data-k="f40">[name]</span></td></tr><tr><td>Deputy Head Teacher</td><td><span class="todo" data-k="f41">[name]</span></td></tr><tr><td>Director of Studies</td><td><span class="todo" data-k="f42">[name]</span></td></tr><tr><td>Chairperson, Board of Governors</td><td><span class="todo" data-k="f43">[name]</span></td></tr><tr><td>PTA Chairperson</td><td><span class="todo" data-k="f44">[name]</span></td></tr></tbody></table></div>
 </div></section>
 <section class="section" id="news"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Stay informed</div><h2 class="section-title">News &amp; Events</h2></div>
@@ -134,10 +185,11 @@ details{background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:15px
 </div></section>
 <section class="section soft-bg" id="parents"><div class="container">
 <div class="text-center mb-5"><div class="section-label">For families</div><h2 class="section-title">Parents &amp; Students</h2></div>
-<div class="row g-4"><div class="col-lg-5"><h3 class="h4">Downloads</h3><p>Add these PDFs to a folder named <code>documents</code>:</p><ul><li><a href="documents/application-form.pdf">Application form (PDF)</a></li><li><a href="documents/fees-structure.pdf">Fees structure (PDF)</a></li><li><a href="documents/requirements.pdf">Uniform and requirements list (PDF)</a></li><li><a href="documents/school-rules.pdf">School rules (PDF)</a></li><li><a href="documents/child-protection-policy.pdf">Child protection policy (PDF)</a></li></ul>
+<div class="row g-4"><div class="col-lg-5"><h3 class="h4">Downloads</h3><p>Forms and school documents for families.</p><ul><li><a href="documents/application-form.pdf">Application form (PDF)</a></li><li><a href="documents/fees-structure.pdf">Fees structure (PDF)</a></li><li><a href="documents/requirements.pdf">Uniform and requirements list (PDF)</a></li><li><a href="documents/school-rules.pdf">School rules (PDF)</a></li><li><a href="documents/child-protection-policy.pdf">Child protection policy (PDF)</a></li></ul>
 <h3 class="h4 mt-4">Child Protection</h3><p>Every learner has a right to be safe. Report any concern to the school's safeguarding lead, <span class="todo" data-k="f54">[name and phone]</span>. The Uganda Child Helpline is 116.</p></div>
 <div class="col-lg-7"><h3 class="h4">Frequently Asked Questions</h3><details><summary>Is the school day or boarding?</summary><p><span class="todo" data-k="f55">[answer]</span></p></details><details><summary>Can a learner join mid-year or transfer?</summary><p>Contact the office about available places. Bring the latest report and a transfer letter.</p></details><details><summary>What uniform and items are needed?</summary><p><span class="todo" data-k="f56">[answer or link to list]</span></p></details><details><summary>Are there bursaries?</summary><p><span class="todo" data-k="f57">[answer]</span></p></details></div></div>
 </div></section>
+<div class="cta"><div class="container"><h2>Come and join the Kasokwe family</h2><p class="mb-4">Admissions enquiries for 2027 are welcome.</p><a class="btn btn-dark btn-lg rounded-pill px-4" href="#contact">Talk to us</a></div></div>
 <section class="section" id="contact"><div class="container">
 <div class="text-center mb-5"><div class="section-label">We are here to help</div><h2 class="section-title">Contact Us</h2></div>
 <div class="row g-4"><div class="col-lg-5"><div class="contact-panel">
@@ -152,7 +204,7 @@ details{background:#fff;border:1px solid #e1e8f2;border-radius:12px;padding:15px
 <div class="col-12"><label class="form-label" for="m">Message</label><textarea class="form-control" id="m" required="" rows="4"></textarea></div>
 <div class="col-12 d-flex flex-wrap gap-2"><button class="btn btn-gold" value="wa"><i class="fa-brands fa-whatsapp me-2"></i>Send on WhatsApp</button><button class="btn btn-outline-secondary rounded-pill" value="mail">Send by email</button></div>
 <p class="small text-muted mb-0" id="formNote" role="status">Your details are only used to answer your enquiry. This website does not store them.</p></div></form></div></div>
-<iframe class="map-frame mt-4" loading="lazy" src="https://maps.google.com/maps?q=Kaliro%20Uganda&amp;z=13&amp;output=embed" title="Map of Kaliro, Uganda"></iframe>
+<iframe class="map-frame mt-4" loading="lazy" hidden data-src="https://maps.google.com/maps?q=Kaliro%20Uganda&amp;z=13&amp;output=embed" title="Map of Kaliro, Uganda"></iframe><div class="text-center mt-3"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Kaliro+Uganda" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot me-2"></i>Open in Google Maps</a></div>
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
@@ -188,6 +240,22 @@ function video(src){
   v.addEventListener('pause',()=>b.textContent='Play video');v.addEventListener('play',()=>b.textContent='Pause video');
   b.onclick=()=>v.paused?v.play():v.pause();
 }
+function tidy(){
+  const empty=el=>el&&el.querySelector('.todo')&&!el.querySelector('[data-k]:not(.todo)');
+  const hide=el=>{el.hidden=true;if(el.id)document.querySelectorAll('a[href="#'+el.id+'"]').forEach(a=>(a.closest('.nav-item')||a).hidden=true)};
+  ['news','staff'].forEach(id=>{const el=document.getElementById(id);if(empty(el))hide(el)});
+  const results=document.querySelector('#academics .table-responsive');if(empty(results))hide(results);
+  document.querySelectorAll('#news .col-md-4,#about .feature-list li').forEach(el=>{if(empty(el))el.hidden=true});
+  document.querySelectorAll('.todo').forEach(el=>{el.classList.replace('todo','soon');el.textContent='Coming soon'});
+}
+function downloads(){
+  if(!location.protocol.startsWith('http'))return;
+  document.querySelectorAll('a[href^="documents/"]').forEach(a=>fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)missing(a)}).catch(()=>missing(a)));
+  function missing(a){const s=document.createElement('span');s.textContent=a.textContent.replace(' (PDF)','')+': ask at the school office';a.replaceWith(s)}
+}
+downloads();
+// some file previews block embedded maps, so only load it on the live site
+if(/\.(github\.io|pages\.dev)$/.test(location.hostname)){const f=document.querySelector('iframe[data-src]');f.src=f.dataset.src;f.hidden=false}
 async function load(){
   let data={};
   const c=window.CONFIG||{};
@@ -195,10 +263,10 @@ async function load(){
     const r=await window.supabase.createClient(c.url,c.key).from('content').select('key,value');
     if(!r.error)data=Object.fromEntries(r.data.map(x=>[x.key,x.value]));
   }
-  show(data);video(data.video||'media/hero.mp4');
+  show(data);tidy();video(data.video||'media/hero.mp4');
   document.querySelectorAll('[data-photo]').forEach(img=>{const u=data['photo_'+img.dataset.photo];if(u)img.src=u});
 }
-load().catch(()=>video('media/hero.mp4'));
+load().catch(()=>{tidy();video('media/hero.mp4')});
 document.getElementById('enquiry').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(),mail=e.submitter&&e.submitter.value==='mail';
@@ -207,6 +275,11 @@ document.getElementById('enquiry').addEventListener('submit',e=>{
   const text=encodeURIComponent('Name: '+v('n')+'\nPhone: '+v('p')+'\nClass: '+v('c')+'\n\n'+v('m'));
   location.href=mail?'mailto:'+to+'?subject=School%20enquiry&body='+text:'https://wa.me/'+to+'?text='+text;
 });
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+  document.querySelectorAll('.program-card,.news-card,.photo,.section-title,details,.table-responsive').forEach(el=>{el.classList.add('rise');io.observe(el)});
+}
 document.querySelectorAll('#mainNav .nav-link').forEach(l=>l.addEventListener('click',()=>{const m=document.getElementById('mainNav');if(m.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(m).hide()}));
 </script>
 </body>

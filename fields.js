@@ -294,6 +294,20 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "founders",
+  "group": "Leadership",
+  "label": "Founder(s)",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "directors",
+  "group": "Leadership",
+  "label": "Director(s)",
+  "kind": "text",
+  "default": ""
+ },
+ {
   "key": "f40",
   "group": "Leadership",
   "label": "Head Teacher: Name",
