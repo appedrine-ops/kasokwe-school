@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#082653">
 <meta name="description" content="Kasokwe Community High School, Kaliro, Uganda. Excellence in community education.">
@@ -128,6 +129,31 @@ footer{padding:50px 0;border-top:5px solid var(--sun)}
 @media(max-width:767px){.section{padding:62px 0}.photo{height:160px}.hero-content{padding:40px 16px 100px}#about .col-lg-7,#about .col-lg-5{padding:22px}}
 @media(prefers-reduced-motion:reduce){.rays{animation:none}}
 #about .col-lg-7{margin:0 8px;width:calc(100% - 16px)}@media(min-width:992px){#about .col-lg-7{width:calc(58.33% - 16px)}}
+:root{color-scheme:only light}
+.navbar>.container{flex-wrap:wrap}
+.navbar-brand{min-width:0;margin-right:8px}
+.back-top{opacity:0;visibility:hidden;transition:.3s}.back-top.on{opacity:1;visibility:visible}
+@media(max-width:767px){
+.topbar{display:none}
+.navbar{padding:8px 0}
+.navbar>.container{padding:0 12px}
+.navbar-brand{max-width:calc(100% - 64px);gap:8px!important}
+#badge{width:52px;height:44px}
+.school-name{font-size:1.15rem}
+.school-sub{font-size:.6rem;letter-spacing:.8px;white-space:nowrap}
+.navbar-toggler{padding:4px 8px}
+.notice{padding:7px 0;font-size:.8rem;line-height:1.5}
+header.hero{min-height:0}
+.hero-content{padding:24px 16px 82px}
+#heroBadge{width:136px!important;height:136px;padding:12px!important;margin-bottom:14px!important;box-shadow:0 0 0 5px #ffd21f,0 0 45px #ffd21f88}
+.hero .eyebrow{font-size:.7rem;padding:3px 14px}
+.hero h1{font-size:2.2rem;line-height:1.12;margin:12px auto}
+.hero p{font-size:1rem;line-height:1.55}
+.hero .d-flex{margin-top:18px!important;gap:10px!important;flex-wrap:nowrap!important}
+.hero .btn{font-size:1rem;padding:11px 18px;white-space:nowrap}
+.sun{width:520px;height:520px;top:100px}
+}
+@media(max-width:350px){.school-sub{letter-spacing:0;font-size:.55rem}}
 </style>
 </head>
 <body>
@@ -281,6 +307,8 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   document.querySelectorAll('.program-card,.news-card,.photo,.section-title,details,.table-responsive').forEach(el=>{el.classList.add('rise');io.observe(el)});
 }
 document.querySelectorAll('#mainNav .nav-link').forEach(l=>l.addEventListener('click',()=>{const m=document.getElementById('mainNav');if(m.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(m).hide()}));
+const up=document.querySelector('.back-top');
+addEventListener('scroll',()=>up.classList.toggle('on',scrollY>600),{passive:true});
 </script>
 </body>
 </html>
