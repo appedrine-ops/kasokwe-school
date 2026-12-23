@@ -32,7 +32,7 @@ window.FIELDS=[
   "group": "Contacts",
   "label": "WhatsApp number (digits only, starting 256)",
   "kind": "text",
-  "default": "256773124646"
+  "default": "256769222862"
  },
  {
   "key": "f3",
@@ -410,7 +410,7 @@ window.FIELDS=[
   "group": "Parents",
   "label": "Safeguarding lead: name and phone",
   "kind": "text",
-  "default": ""
+  "default": "available through the school office on 0773124646"
  },
  {
   "key": "f55",
@@ -542,6 +542,48 @@ window.FIELDS=[
   "key": "photo_assembly",
   "group": "Photos",
   "label": "Assembly photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_sports",
+  "group": "Photos",
+  "label": "Sports card photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_culture",
+  "group": "Photos",
+  "label": "Clubs & Culture card photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_leadership",
+  "group": "Photos",
+  "label": "Student Leadership card photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_laboratory",
+  "group": "Photos",
+  "label": "Science & ICT card photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_library",
+  "group": "Photos",
+  "label": "Library card photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "life_welfare",
+  "group": "Photos",
+  "label": "Welfare card photo",
   "kind": "photo",
   "default": ""
  }
