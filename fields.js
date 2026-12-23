@@ -18,21 +18,21 @@ window.FIELDS=[
   "group": "Contacts",
   "label": "School phone",
   "kind": "text",
-  "default": ""
+  "default": "0773124646 / 0759356519 / 0753373534"
  },
  {
   "key": "email",
   "group": "Contacts",
   "label": "School email",
   "kind": "text",
-  "default": ""
+  "default": "kchsd2021@gmail.com"
  },
  {
   "key": "whatsapp",
   "group": "Contacts",
   "label": "WhatsApp number (digits only, starting 256)",
   "kind": "text",
-  "default": ""
+  "default": "256773124646"
  },
  {
   "key": "f3",
@@ -438,7 +438,7 @@ window.FIELDS=[
   "group": "Contacts",
   "label": "Village, sub-county or landmark",
   "kind": "text",
-  "default": "Contact us for directions"
+  "default": "Kasokwe \u2013 Saza Road"
  },
  {
   "key": "f59",
