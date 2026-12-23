@@ -144,7 +144,7 @@ window.FIELDS=[
   "group": "About",
   "label": "Type (day / boarding, mixed / girls / boys)",
   "kind": "text",
-  "default": ""
+  "default": "Day and boarding"
  },
  {
   "key": "f19",
@@ -221,35 +221,35 @@ window.FIELDS=[
   "group": "Admissions",
   "label": "S1\u2013S4: Day",
   "kind": "text",
-  "default": "Contact the school office"
+  "default": "140,000"
  },
  {
   "key": "f30",
   "group": "Admissions",
   "label": "S1\u2013S4: Boarding",
   "kind": "text",
-  "default": "Contact the school office"
+  "default": "340,000"
  },
  {
   "key": "f31",
   "group": "Admissions",
   "label": "S5\u2013S6: Day",
   "kind": "text",
-  "default": "Contact the school office"
+  "default": "140,000"
  },
  {
   "key": "f32",
   "group": "Admissions",
   "label": "S5\u2013S6: Boarding",
   "kind": "text",
-  "default": "Contact the school office"
+  "default": "340,000"
  },
  {
   "key": "f33",
   "group": "Admissions",
   "label": "Other charges, payment options and bursaries (details)",
   "kind": "text",
-  "default": "ask the school office"
+  "default": "see the school requirements below."
  },
  {
   "key": "f34",
@@ -417,7 +417,7 @@ window.FIELDS=[
   "group": "Parents",
   "label": "Is the school day or boarding?",
   "kind": "text",
-  "default": "Please contact the school office to ask about day and boarding places."
+  "default": "The school has both a day section and a boarding section."
  },
  {
   "key": "f56",
@@ -467,6 +467,41 @@ window.FIELDS=[
   "label": "Admissions heading",
   "kind": "text",
   "default": "Admissions 2027"
+ },
+ {
+  "key": "req_science",
+  "group": "Admissions",
+  "label": "Science fee: quantity or amount",
+  "kind": "text",
+  "default": "UGX 10,000"
+ },
+ {
+  "key": "req_unsa",
+  "group": "Admissions",
+  "label": "SESEMAT and UNSA: quantity or amount",
+  "kind": "text",
+  "default": "UGX 12,000"
+ },
+ {
+  "key": "req_paper",
+  "group": "Admissions",
+  "label": "A4 printing paper: quantity or amount",
+  "kind": "text",
+  "default": "1 ream"
+ },
+ {
+  "key": "req_brooms",
+  "group": "Admissions",
+  "label": "Brooms: quantity or amount",
+  "kind": "text",
+  "default": "2"
+ },
+ {
+  "key": "req_toilet",
+  "group": "Admissions",
+  "label": "Toilet paper: quantity or amount",
+  "kind": "text",
+  "default": "4 rolls"
  },
  {
   "key": "photo_campus",
