@@ -198,9 +198,30 @@ window.FIELDS=[
  {
   "key": "f21",
   "group": "Academics",
-  "label": "Advanced Level (S5–S6)",
+  "label": "Combinations offered at this school",
   "kind": "text",
   "default": ""
+ },
+ {
+  "key": "combos_sci",
+  "group": "Academics",
+  "label": "Common UACE science combinations (separate with ;)",
+  "kind": "long",
+  "default": "PCM: Physics, Chemistry, Mathematics; PCB: Physics, Chemistry, Biology; BCM: Biology, Chemistry, Mathematics; BCA: Biology, Chemistry, Agriculture; PEM: Physics, Economics, Mathematics"
+ },
+ {
+  "key": "combos_arts",
+  "group": "Academics",
+  "label": "Common UACE arts and business combinations (separate with ;)",
+  "kind": "long",
+  "default": "HEG: History, Economics, Geography; HEL: History, Economics, Literature; MEG: Mathematics, Economics, Geography; HED: History, Economics, Divinity; DEG: Divinity, Economics, Geography"
+ },
+ {
+  "key": "uce_electives",
+  "group": "Academics",
+  "label": "UCE elective subjects (separate with ;)",
+  "kind": "long",
+  "default": "Agriculture; Entrepreneurship; ICT; Art and Design; Kiswahili; Religious Education; Literature in English"
  },
  {
   "key": "f22",
@@ -375,6 +396,41 @@ window.FIELDS=[
   "group": "Leadership",
   "label": "PTA Chairperson: Name",
   "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "head_boy",
+  "group": "Leadership",
+  "label": "Head Boy: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "head_girl",
+  "group": "Leadership",
+  "label": "Head Girl: Name",
+  "kind": "text",
+  "default": ""
+ },
+ {
+  "key": "prefects",
+  "group": "Leadership",
+  "label": "Other Prefects: Names",
+  "kind": "long",
+  "default": ""
+ },
+ {
+  "key": "teachers",
+  "group": "Leadership",
+  "label": "Teaching Staff: Names",
+  "kind": "long",
+  "default": ""
+ },
+ {
+  "key": "support",
+  "group": "Leadership",
+  "label": "Support Staff: Names",
+  "kind": "long",
   "default": ""
  },
  {
