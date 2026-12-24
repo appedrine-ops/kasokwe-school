@@ -161,13 +161,6 @@ window.FIELDS=[
   "default": ""
  },
  {
-  "key": "photo_head",
-  "group": "Photos",
-  "label": "Head Teacher's photo",
-  "kind": "photo",
-  "default": ""
- },
- {
   "key": "f17",
   "group": "About",
   "label": "Founded (year)",
@@ -364,6 +357,13 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_head",
+  "group": "Leadership",
+  "label": "Head Teacher's photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "f40",
   "group": "Leadership",
   "label": "Head Teacher: Name",
@@ -455,6 +455,13 @@ window.FIELDS=[
   "default": "Enquiries for the 2027 school year are welcome."
  },
  {
+  "key": "photo_news1",
+  "group": "News",
+  "label": "News item 1: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "f48",
   "group": "News",
   "label": "News item 2: date",
@@ -476,6 +483,13 @@ window.FIELDS=[
   "default": "Term One opens on Monday, 1 February 2027, according to the national school calendar."
  },
  {
+  "key": "photo_news2",
+  "group": "News",
+  "label": "News item 2: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "f51",
   "group": "News",
   "label": "News item 3: date",
@@ -495,6 +509,13 @@ window.FIELDS=[
   "label": "News item 3: story",
   "kind": "long",
   "default": "New Senior One learners report on 15 February and new Senior Five learners on 22 February."
+ },
+ {
+  "key": "photo_news3",
+  "group": "News",
+  "label": "News item 3: photo",
+  "kind": "photo",
+  "default": ""
  },
  {
   "key": "f54",
@@ -675,27 +696,6 @@ window.FIELDS=[
   "key": "life_welfare",
   "group": "Photos",
   "label": "Welfare card photo",
-  "kind": "photo",
-  "default": ""
- },
- {
-  "key": "photo_news1",
-  "group": "Photos",
-  "label": "News item 1: photo",
-  "kind": "photo",
-  "default": ""
- },
- {
-  "key": "photo_news2",
-  "group": "Photos",
-  "label": "News item 2: photo",
-  "kind": "photo",
-  "default": ""
- },
- {
-  "key": "photo_news3",
-  "group": "Photos",
-  "label": "News item 3: photo",
   "kind": "photo",
   "default": ""
  },

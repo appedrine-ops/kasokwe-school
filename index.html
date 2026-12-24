@@ -276,6 +276,13 @@ small:has(>.todo),small[hidden],tr:has(.todo):not(:has([data-k]:not(.todo))){dis
 #sheets[hidden],#sheets>[hidden],.shot[hidden]{display:none!important}
 .extra{margin-top:22px}.extra[hidden]{display:none}.extra h3{color:#062a55}.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .extra-item{background:#fff;color:#17243a;border:1px solid #d6e2f2;border-left:6px solid #0d47a1;border-radius:14px;padding:14px 16px;overflow-wrap:anywhere}.extra-item:nth-child(3n+2){border-left-color:#c2410c}.extra-item:nth-child(3n){border-left-color:#075e54}
+.extra-item img.cover{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.extra-item img.face{display:block;width:110px;height:110px;object-fit:cover;object-position:top;border-radius:50%;margin:0 auto 10px;border:4px solid #d6e2f2}
+[data-list="list_people"] .extra-item{text-align:center}
+[data-list="list_people"] .extra-grid{align-items:start}
+.extra-item .role{display:block;color:#0d47a1;font-weight:700}
+.extra-item details{margin-top:10px;text-align:left;border:0!important;padding:0!important;box-shadow:none!important;background:none!important}.extra-item summary{cursor:pointer;text-align:center;border-radius:30px;background:#062a55;color:#fff;padding:8px;font-weight:700;list-style:none}
+.extra-item details p{margin:10px 0 0;font-size:.95rem}.extra-item details b{display:block;color:#062a55}
 .extra-item strong{display:block}.extra-item span{white-space:pre-line}
 #waHelp{position:fixed;left:10px;right:10px;bottom:10px;z-index:3000;max-width:420px;margin:auto;background:#fff;color:#17243a;border:2px solid #128c4a;border-radius:18px;padding:14px;box-shadow:0 10px 35px #0004}
 #waHelp p{margin:0 0 8px;font-weight:700;font-size:.95rem}#waHelp a,#waHelp button{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:6px;padding:10px;border-radius:30px;border:1px solid #128c4a;background:#fff;color:#075e54;font:inherit;font-weight:700;text-decoration:none}
@@ -332,7 +339,7 @@ small:has(>.todo),small[hidden],tr:has(.todo):not(:has([data-k]:not(.todo))){dis
 <section class="section soft-bg" id="staff"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Our people</div><h2 class="section-title">Leadership &amp; Governance</h2></div>
 <div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">School leadership</caption><thead><tr><th scope="col">Role</th><th scope="col">Name</th></tr></thead><tbody><tr><td>Founder(s)</td><td><span class="todo" data-k="founders">[names]</span></td></tr><tr><td>Director(s)</td><td><span class="todo" data-k="directors">[names]</span></td></tr><tr><td>Head Teacher</td><td><span class="todo" data-k="f40">[name]</span></td></tr><tr><td>Deputy Head Teacher</td><td><span class="todo" data-k="f41">[name]</span></td></tr><tr><td>Director of Studies</td><td><span class="todo" data-k="f42">[name]</span></td></tr><tr><td>Chairperson, Board of Governors</td><td><span class="todo" data-k="f43">[name]</span></td></tr><tr><td>PTA Chairperson</td><td><span class="todo" data-k="f44">[name]</span></td></tr><tr><td>Head Boy</td><td><span class="todo" data-k="head_boy" style="white-space:pre-line">[names]</span></td></tr><tr><td>Head Girl</td><td><span class="todo" data-k="head_girl" style="white-space:pre-line">[names]</span></td></tr><tr><td>Other Prefects</td><td><span class="todo" data-k="prefects" style="white-space:pre-line">[names]</span></td></tr><tr><td>Teaching Staff</td><td><span class="todo" data-k="teachers" style="white-space:pre-line">[names]</span></td></tr><tr><td>Support Staff</td><td><span class="todo" data-k="support" style="white-space:pre-line">[names]</span></td></tr></tbody></table></div>
-<div class="extra" data-list="list_people" hidden><h3 class="h5">More staff and leaders</h3><div class="extra-grid"></div></div></div></section>
+<div class="extra" data-list="list_people" hidden><h3 class="h5">Our Leaders and Staff</h3><div class="extra-grid"></div></div></div></section>
 <section class="section" id="news"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Stay informed</div><h2 class="section-title">News &amp; Events</h2></div>
 <div class="row g-4"><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news1" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f45">December 2026</span></div><h3 class="mt-2"><span data-k="f46">Admissions enquiries for 2027</span></h3><p class="mb-0"><span data-k="f47">Enquiries for the 2027 school year are welcome.</span></p></article></div><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news2" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f48">1 February 2027</span></div><h3 class="mt-2"><span data-k="f49">Term One begins</span></h3><p class="mb-0"><span data-k="f50">Term One opens on Monday, 1 February 2027, according to the national school calendar.</span></p></article></div><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news3" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f51">February 2027</span></div><h3 class="mt-2"><span data-k="f52">New learners report</span></h3><p class="mb-0"><span data-k="f53">New Senior One learners report on 15 February and new Senior Five learners on 22 February.</span></p></article></div></div>
@@ -362,7 +369,7 @@ small:has(>.todo),small[hidden],tr:has(.todo):not(:has([data-k]:not(.todo))){dis
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 15</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 17</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -407,7 +414,16 @@ function lists(data){
     if(!Array.isArray(items)||!items.length)return;
     box.querySelector('.extra-grid').replaceChildren(...items.map(it=>{
       const c=document.createElement('div'),t=document.createElement('strong'),d=document.createElement('span');
-      c.className='extra-item';t.textContent=String(it.t||'');d.textContent=String(it.d||'');c.append(t,d);return c}));
+      c.className='extra-item';t.textContent=String(it.t||'');d.textContent=String(it.d||'');
+      if(/^https:\/\//.test(it.p||'')){const i=document.createElement('img');i.src=it.p;i.alt=t.textContent+' '+d.textContent;i.loading='lazy';i.className=box.dataset.list==='list_people'?'face':'cover';c.append(i)}
+      if(box.dataset.list==='list_people'){
+        // full profile: name first, then title, with the details folded away
+        t.textContent=String(it.d||'');d.textContent=String(it.t||'');d.className='role';c.append(t,d);
+        const rows=[['Qualifications',it.q],['Subjects / duties',it.s],['At the school since',it.y],['About',it.b]].filter(r=>r[1]);
+        if(rows.length){const more=document.createElement('details'),head=document.createElement('summary');head.textContent='View full profile';more.append(head);
+          rows.forEach(([label,value])=>{const p=document.createElement('p'),h=document.createElement('b'),v=document.createElement('span');h.textContent=label;v.textContent=String(value);p.append(h,v);more.append(p)});c.append(more)}
+        return c}
+      c.append(t,d);return c}));
     box.hidden=false;
     // show the section and its menu link again if it was hidden for being empty
     const s=box.closest('section');if(s){s.hidden=false;document.querySelectorAll('a[href="#'+s.id+'"]').forEach(a=>(a.closest('.nav-item')||a).hidden=false)}

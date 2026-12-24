@@ -13,6 +13,7 @@ details{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}summa
 *{box-sizing:border-box}body{font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--ink)}header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px #08265322}header strong{font-size:18px;letter-spacing:.2px}header small{display:block;color:#c7d7ed;font-weight:400;font-size:12px;margin-top:3px}button{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}button:hover{filter:brightness(.96)}main{max-width:1200px;margin:0 auto;padding:24px 18px 100px}#msg{position:sticky;top:68px;background:#fff;border:1px solid var(--line);border-radius:10px;z-index:10;padding:10px 14px;margin:0 0 16px;text-align:left;font-weight:650;color:var(--blue);min-height:0}#msg:empty{display:none}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:8px 0 22px}.welcome h1{font-size:clamp(23px,4vw,32px);margin:0 0 7px;color:var(--navy)}.welcome p{margin:0;color:var(--muted)}.pill{background:#e5f2e9;color:#21643b;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);padding:17px;border-radius:14px}.stat b{display:block;color:var(--navy);font-size:17px}.stat span{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:10px;align-items:center;margin:16px 0}.toolbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}#editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;margin:0;overflow:hidden;box-shadow:0 2px 8px #10294c05}details summary{font-weight:800;cursor:pointer;padding:17px 18px;color:var(--navy);background:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center}details summary:after{content:'＋';color:var(--blue);font-size:18px}details[open] summary:after{content:'−'}details[open] summary{background:#f8fbff;border-bottom:1px solid var(--line)}details>*:not(summary){margin-left:18px;margin-right:18px}details label{display:block;font-weight:700;margin:16px 0 6px;font-size:13px;color:#35445d}input,textarea{width:100%;padding:11px 12px;border:1px solid #c5d0e0;border-radius:9px;font:inherit;background:#fff}textarea{min-height:100px;resize:vertical}details button{margin:8px 8px 12px 0;font-size:12px;padding:9px 12px}details img{max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin:12px 0}#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 18px;text-align:center;box-shadow:0 -4px 18px #0001;z-index:15}#bar button{min-width:190px;padding:14px 22px}#login{max-width:420px;margin:45px auto;background:#fff;padding:24px;border-radius:16px;border:1px solid var(--line)}#login label{display:block;font-weight:700;margin:15px 0 6px}#login button{width:100%;margin-top:10px}.hint{font-size:12px;color:var(--muted);padding-bottom:14px}.section-icon{font-size:18px;margin-right:8px}
 details>label{margin-left:18px;margin-right:18px}details>input,details>textarea{width:calc(100% - 36px)}details>button{margin-left:18px;margin-right:0}details>img{margin-left:18px}details>p{overflow-wrap:anywhere}
 .acts{display:flex;gap:10px;margin-top:8px;margin-bottom:6px}details button.icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;margin:0;border-radius:10px}details button.icon.edit{background:#e3eefc;color:#0d47a1}details button.icon.del{background:#fde8e8;color:#b91c1c}details button.icon.undo{background:#eef2f7;color:#334155}details button.icon.add{background:#128c4a;color:#fff;width:100%;margin-top:8px}
+.item{flex-wrap:wrap}details .item img.thumb{width:44px;height:44px;object-fit:cover;margin:0;border-radius:8px}details button.icon.copy{background:#e8f6ee;color:#075e54}.acts{flex-wrap:wrap}
 .list{border-top:2px dashed var(--line);padding:6px 0 16px;margin-top:18px}.list h3{font-size:15px;color:var(--navy);margin:8px 0 10px}.list input,.list textarea{margin-top:8px}.list textarea{min-height:60px}.item{display:flex;gap:8px;align-items:center;background:#f8fbff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.item span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
 @media(max-width:700px){main{padding:16px 12px 100px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.welcome{align-items:flex-start;flex-direction:column}#editor{grid-template-columns:1fr}.toolbar{flex-direction:column;align-items:stretch}.toolbar input{width:100%}header{padding:13px 15px}}
 </style></head><body>
@@ -79,6 +80,7 @@ async function open_(){
       {const input=box.lastChild;
         if(f.key!=='video')box.append(make('div',{className:'acts'},
           iconBtn('edit','Edit '+f.label,()=>{input.focus();input.select()}),
+          iconBtn('copy','Copy '+f.label,()=>copyText(input.value)),
           iconBtn('del','Delete '+f.label+' from the website',()=>{input.value='-';say('Now tap Save changes to delete it.')}),
           iconBtn('undo','Put back the original text',()=>{input.value=f.default;say('Now tap Save changes.')})));}
       if(f.key==='video'){
@@ -99,7 +101,11 @@ async function open_(){
 }
 
 // pencil, bin, undo and plus icons
-const ICONS={edit:'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',add:'M12 5v14M5 12h14'};
+async function copyText(v){
+  if(!v){say('There is nothing to copy.');return}
+  try{await navigator.clipboard.writeText(v);say('Copied.')}catch(e){prompt('Press and hold to copy',v)}
+}
+const ICONS={copy:'M9 9h11v11H9zM5 15H4V4h11v1',edit:'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',add:'M12 5v14M5 12h14'};
 function iconBtn(name,label,fn){
   const b=make('button',{type:'button',className:'icon '+name,title:label,onclick:fn});b.setAttribute('aria-label',label);
   b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICONS[name]+'"/></svg>';
@@ -109,7 +115,7 @@ function iconBtn(name,label,fn){
 const LISTS=[['Exam Results','list_results','Writing option: type the results','Year and exam, e.g. 2025 UCE','Results summary'],['Admissions','list_admissions','Add fees or requirements','Item, e.g. Uniform','Amount or details'],
 ['Calendar','list_calendar','Add dates or events','Event','Date'],
 ['News','list_news','Add news','Headline','Details'],
-['Leadership','list_people','Add staff or leaders','Role','Name'],
+['Leadership','list_people','Leader and staff profiles','Title, e.g. Head Teacher','Full name'],
 ['Parents','list_parents','Add information for parents','Title','Details'],
 ['School Life','list_life','Add clubs or activities','Name','Details']];
 function listEditor(key,title,l1,l2,raw){
@@ -117,7 +123,11 @@ function listEditor(key,title,l1,l2,raw){
   if(!Array.isArray(items))items=[];
   const rows=make('div'),one=make('input',{placeholder:l1}),two=make('textarea',{placeholder:l2,rows:2});
   one.setAttribute('aria-label',l1);two.setAttribute('aria-label',l2);
-  let editing=-1,busy=false;
+  let editing=-1,busy=false,dropPhoto=false;
+  const hasPhoto=key==='list_news'||key==='list_people';
+  const pick=make('input',{type:'file',accept:'image/*'}),noPhoto=make('button',{type:'button',textContent:'Remove this photo',hidden:true});
+  const photoBox=make('div',{hidden:!hasPhoto},make('p',{className:'hint',textContent:key==='list_people'?'Photo of this person (optional)':'News photo (optional)'}),pick,noPhoto);
+  noPhoto.onclick=()=>{dropPhoto=true;noPhoto.hidden=true;say('Now tap Save item to remove the photo.')};
   const addText=make('span',{textContent:'Add item'}),add=iconBtn('add','Add item',submit);add.append(addText);add.classList.add('wide');
   async function store(next,done){
     if(busy)return;busy=true;say('Saving…');
@@ -126,21 +136,41 @@ function listEditor(key,title,l1,l2,raw){
     if(error){say('Not saved: '+error.message);return}
     items=next;draw();done();say('Saved. Refresh the website to see it.');
   }
-  function reset(){editing=-1;one.value=two.value='';addText.textContent='Add item'}
-  function submit(){
+  const EXTRA=key==='list_people'?[['q','Qualifications, e.g. B.Ed (Makerere)'],['s','Subjects or duties'],['y','At the school since (year)'],['b','About this person (short biography or message)']]:[];
+  const more=EXTRA.map(([k,label])=>{const e=make(k==='b'?'textarea':'input',{placeholder:label,rows:4});e.setAttribute('aria-label',label);return [k,e]});
+  const moreBox=make('div',{},...more.map(x=>x[1]));
+  function reset(){more.forEach(x=>x[1].value='');editing=-1;one.value=two.value=pick.value='';dropPhoto=false;noPhoto.hidden=true;addText.textContent='Add item'}
+  async function submit(){
+    if(busy)return;
     const item={t:one.value.trim(),d:two.value.trim()};
+    more.forEach(([k,e])=>{if(e.value.trim())item[k]=e.value.trim()});
+    if(key==='list_people'&&!item.d){say('Type the person\'s name.');two.focus();return}
     if(!item.t){say('Type the first box before adding.');one.focus();return}
+    if(editing>=0&&items[editing].p&&!dropPhoto)item.p=items[editing].p;
+    const file=pick.files[0];
+    if(file){
+      busy=true;say('Uploading photo…');
+      try{
+        const path=key+'-'+Date.now()+'.jpg';
+        const up=await db.storage.from('media').upload(path,await shrink(file,900),{contentType:'image/jpeg'});
+        if(up.error)throw up.error;
+        item.p=db.storage.from('media').getPublicUrl(path).data.publicUrl;
+      }catch(e){busy=false;say('Upload failed: '+e.message);return}
+      busy=false;
+    }
     const next=items.slice();editing<0?next.push(item):next[editing]=item;store(next,reset);
   }
   one.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
   function draw(){
     rows.replaceChildren(...items.map((it,i)=>make('div',{className:'item'},
+      ...(it.p?[make('img',{src:it.p,alt:'',className:'thumb'})]:[]),
       make('span',{},make('b',{textContent:it.t}),' '+it.d),
-      iconBtn('edit','Edit '+it.t,()=>{editing=i;one.value=it.t;two.value=it.d;addText.textContent='Save item';one.focus()}),
+      iconBtn('copy','Copy '+it.t,()=>copyText([it.t,it.d,it.q,it.s,it.y,it.b].filter(Boolean).join('\n'))),
+      iconBtn('edit','Edit '+it.t,()=>{editing=i;one.value=it.t;two.value=it.d;more.forEach(([k,e])=>e.value=it[k]||'');addText.textContent='Save item';pick.value='';dropPhoto=false;noPhoto.hidden=!it.p;one.focus()}),
       iconBtn('del','Delete '+it.t,()=>{if(confirm('Delete "'+it.t+'"?'))store(items.filter((_,n)=>n!==i),reset)}))));
   }
   draw();
-  return make('div',{className:'list'},make('h3',{textContent:title}),rows,one,two,add);
+  return make('div',{className:'list'},make('h3',{textContent:title}),rows,one,two,moreBox,photoBox,add);
 }
 
 // results as PDF files; anyone who visits the website can open them
