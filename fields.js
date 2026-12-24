@@ -1,5 +1,33 @@
 window.FIELDS=[
  {
+  "key": "ad_title",
+  "group": "Advertisement",
+  "label": "Advert heading (type off to hide the advert)",
+  "kind": "text",
+  "default": "Join Kasokwe in 2027"
+ },
+ {
+  "key": "ad_text",
+  "group": "Advertisement",
+  "label": "Advert message",
+  "kind": "long",
+  "default": "Admissions enquiries are welcome for day and boarding learners, Senior One to Senior Six."
+ },
+ {
+  "key": "ad_link",
+  "group": "Advertisement",
+  "label": "Button link (apply.html or https://...)",
+  "kind": "text",
+  "default": "apply.html"
+ },
+ {
+  "key": "photo_ad",
+  "group": "Advertisement",
+  "label": "Advert poster or picture (optional)",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "notice",
   "group": "Home",
   "label": "Announcement banner",
