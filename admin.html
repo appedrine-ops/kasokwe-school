@@ -63,6 +63,11 @@ async function open_(){
       }
     }else{
       box.append(make(f.kind==='long'?'textarea':'input',{id:'k_'+f.key,value,rows:4}));
+      if(f.key==='video'){
+        const pick=make('input',{type:'file',accept:'video/mp4',id:'videoFile'}),back=make('button',{type:'button',textContent:'Use the colourful background again'});
+        pick.onchange=()=>uploadVideo(pick);back.onclick=()=>setVideo('hero.mp4');
+        box.append(make('label',{textContent:'Upload your own video (MP4, under 10 MB, 10-20 seconds)',htmlFor:'videoFile'}),pick,back);
+      }
     }
   }
   form.append(make('div',{id:'bar'},make('button',{textContent:'Save changes'})));
@@ -102,6 +107,21 @@ async function upload(key,file,preview,add){
     original[key]=value;
     preview.src=url;preview.hidden=false;say('Photo is now on the website.');
   }catch(e){say('Upload failed: '+e.message)}
+}
+async function setVideo(url){
+  const {error}=await db.from('content').upsert({key:'video',value:url});
+  if(error){say('Could not save: '+error.message);return}
+  $('k_video').value=original.video=url;say('Video saved. Refresh the website to see it.');
+}
+async function uploadVideo(pick){
+  const file=pick.files[0];if(!file)return;pick.value='';
+  if(file.type!=='video/mp4'){say('Please choose an MP4 video.');return}
+  if(file.size>10*1024*1024){say('That video is '+(file.size/1048576).toFixed(1)+' MB. Please make it shorter (under 10 MB).');return}
+  say('Uploading video, please wait…');
+  const path='video-'+Date.now()+'.mp4';
+  const up=await db.storage.from('media').upload(path,file,{contentType:'video/mp4'});
+  if(up.error){say('Upload failed: '+up.error.message);return}
+  await setVideo(db.storage.from('media').getPublicUrl(path).data.publicUrl);
 }
 $('editor').onsubmit=async e=>{
   e.preventDefault();
