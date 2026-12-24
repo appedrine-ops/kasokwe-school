@@ -268,7 +268,7 @@ window.FIELDS=[
  {
   "key": "f28",
   "group": "Admissions",
-  "label": "(Confirm requirements)",
+  "label": "Extra note under the requirements",
   "kind": "text",
   "default": ""
  },
