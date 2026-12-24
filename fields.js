@@ -560,9 +560,23 @@ window.FIELDS=[
   "default": "Please contact the school before visiting"
  },
  {
+  "key": "hero_mode",
+  "group": "Home",
+  "label": "Top background: video or photo?",
+  "kind": "choice",
+  "default": "video"
+ },
+ {
+  "key": "photo_hero",
+  "group": "Home",
+  "label": "Background photo (a wide, clear school picture)",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "video",
   "group": "Home",
-  "label": "Background video (file path or https link to an MP4)",
+  "label": "Background video (change only if you have a video link)",
   "kind": "text",
   "default": "hero.mp4"
  },

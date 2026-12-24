@@ -369,7 +369,7 @@ small:has(>.todo),small[hidden],tr:has(.todo):not(:has([data-k]:not(.todo))){dis
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 17</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 18</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -468,7 +468,8 @@ async function load(){
   {const box=document.getElementById('advert'),img=document.getElementById('adImage'),a=document.getElementById('adLink');
    if((data.ad_title||'').trim().toLowerCase()==='off')box.hidden=true;
    if(data.photo_ad){img.src=data.photo_ad;img.hidden=false}
-   if(/^(https:\/\/|apply\.html|#)/.test(data.ad_link||''))a.href=data.ad_link}video(data.video||'hero.mp4');
+   if(/^(https:\/\/|apply\.html|#)/.test(data.ad_link||''))a.href=data.ad_link}const still=data.hero_mode==='photo'?[data.photo_hero,data.photo_campus].find(u=>/^https:\/\//.test(u||'')):null;
+  if(!still)video(data.video||'hero.mp4');
   document.querySelectorAll('[data-photo]').forEach(img=>{const u=data['photo_'+img.dataset.photo];if(u){img.src=u;img.parentElement.querySelector('.tag')?.remove()}});
   if(/^https:\/\//.test(data.photo_head||'')){const i=document.getElementById('headPhoto');i.src=data.photo_head;i.hidden=false}
   document.querySelectorAll('[data-shot]').forEach(img=>{const u=data['photo_'+img.dataset.shot];if(!/^https:\/\//.test(u||''))return;
@@ -481,7 +482,8 @@ async function load(){
     const n=document.createElement('span');n.className='count';n.textContent='1 / '+urls.length+' - swipe';
     strip.onscroll=()=>n.textContent=(Math.round(strip.scrollLeft/strip.clientWidth)+1)+' / '+urls.length+' - swipe';
     fig.append(strip,n);fig.style.position='relative'});
-  if(/^https:\/\//.test(data.photo_campus||''))document.querySelector('header.hero').style.background='linear-gradient(#041d3d99,#041d3dcc),url('+JSON.stringify(data.photo_campus)+') center/cover';
+  const back=still||(/^https:\/\//.test(data.photo_campus||'')?data.photo_campus:'');
+  if(back)document.querySelector('header.hero').style.background='linear-gradient(#041d3d99,#041d3dcc),url('+JSON.stringify(back)+') center/cover';
 }
 load().catch(()=>{tidy();video('hero.mp4')});
 // open the school chat in WhatsApp; always leave the visitor other ways to reach the school
