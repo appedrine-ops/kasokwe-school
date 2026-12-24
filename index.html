@@ -238,6 +238,37 @@ header.hero .sun{width:calc(var(--u)*150);height:calc(var(--u)*150);top:calc(var
 .navbar-nav .nav-link{font-size:max(1rem,calc(var(--n)*4))}
 }
 @media(min-width:1200px){.topbar .contact-mini [data-k] br{display:none}.topbar .contact-mini [data-k] a{margin-right:14px}}
+
+/* never show unfilled placeholders, even while saved content is still loading */
+.todo{display:none!important}
+small:has(>.todo),small[hidden],tr:has(.todo):not(:has([data-k]:not(.todo))){display:none!important}
+/* About and Academics: tidy, colourful cards */
+#about .program-card,#academics .program-card{height:100%;border-top:6px solid var(--a,#0d47a1);--a:#0d47a1}
+#about .row>div:nth-child(2)>.program-card,#academics .row>div:nth-child(2)>.program-card{--a:#c2410c}
+#about .row>div:nth-child(3)>.program-card,#academics .row>div:nth-child(3)>.program-card{--a:#075e54}
+#about .program-card .program-icon,#academics .program-card .program-icon{background:var(--a)}
+#about .program-card h3,#academics .program-card h3{color:var(--a);font-size:1.3rem}
+#about .program-card p,#academics .program-card p{color:#2b3a52;font-size:1rem}
+#about .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0}
+#about .feature-list li{border:0;border-radius:16px;padding:14px 16px;background:#eaf3ff;border-left:5px solid #0d47a1;margin:0}
+#about .feature-list li:nth-child(even){background:#fff4d6;border-left-color:#b45309}
+#about .feature-list li[hidden],#about .feature-list li:has(.todo):not(:has([data-k]:not(.todo))){display:none}
+#combos .chip{font-size:1rem}
+/* phones and tablets (and "Desktop site" on a phone): one card per row, icon beside the text */
+@media(max-width:1199px){
+#about .program-card,#academics .program-card{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start}
+#about .program-card .program-icon,#academics .program-card .program-icon{grid-row:span 2;margin:0}
+#about .program-card h3,#academics .program-card h3{align-self:center;margin:0 0 6px}
+#about .program-card p,#academics .program-card p{grid-column:2;margin:0}
+#about .row>.col-md-4,#academics .row>.col-md-4,#about .row>[class*="col-lg-"],#combos>[class*="col-lg-"]{width:100%}
+#about .col-lg-7{margin:0 8px;width:calc(100% - 16px)!important}
+#combos .subj>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));column-gap:10px}
+}
+@media(max-width:575px){
+#about .program-card p,#academics .program-card p{grid-column:1/-1;margin-top:10px}
+#about .program-card .program-icon,#academics .program-card .program-icon{grid-row:auto}
+}
+@media(min-width:768px) and (max-width:1199px){html{font-size:20px}}
 </style>
 </head>
 <body>
@@ -320,7 +351,7 @@ header.hero .sun{width:calc(var(--u)*150);height:calc(var(--u)*150);top:calc(var
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 9</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 10</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
