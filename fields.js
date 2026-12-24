@@ -701,15 +701,15 @@ window.FIELDS=[
  },
  {
   "key": "photo_uce",
-  "group": "Photos",
-  "label": "UCE results sheet (cover names and index numbers first)",
+  "group": "Exam Results",
+  "label": "Picture option: UCE results sheet (cover names and index numbers)",
   "kind": "photo",
   "default": ""
  },
  {
   "key": "photo_uace",
-  "group": "Photos",
-  "label": "UACE results sheet (cover names and index numbers first)",
+  "group": "Exam Results",
+  "label": "Picture option: UACE results sheet (cover names and index numbers)",
   "kind": "photo",
   "default": ""
  }
