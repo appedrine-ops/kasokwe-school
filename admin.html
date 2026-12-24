@@ -50,8 +50,17 @@ async function open_(){
     if(f.kind==='photo'){
       const preview=make('img',{alt:'',src:value||'',hidden:!value});
       const pick=make('input',{type:'file',accept:'image/*',id:'k_'+f.key});
-      pick.onchange=()=>upload(f.key,pick.files[0],preview);
-      box.append(preview,pick);
+      if(f.key.startsWith('life_')){
+        pick.multiple=true;const note=make('p',{});
+        const count=()=>{const n=(original[f.key]||'').split(' ').filter(Boolean).length;note.textContent=n+' photo(s) in this card';preview.src=(original[f.key]||'').split(' ')[0];preview.hidden=!n};
+        pick.onchange=async()=>{for(const file of [...pick.files]){await upload(f.key,file,preview,true)}pick.value='';count()};
+        const clear=make('button',{type:'button',textContent:'Remove all photos from this card'});
+        clear.onclick=async()=>{if(!confirm('Remove all photos from this card?'))return;const r=await db.from('content').upsert({key:f.key,value:''});if(r.error)return say(r.error.message);original[f.key]='';count()};
+        count();box.append(preview,note,pick,clear);
+      }else{
+        pick.onchange=()=>upload(f.key,pick.files[0],preview);
+        box.append(preview,pick);
+      }
     }else{
       box.append(make(f.kind==='long'?'textarea':'input',{id:'k_'+f.key,value,rows:4}));
     }
@@ -80,15 +89,17 @@ async function shrink(file){
   const c=make('canvas',{width:bmp.width*k,height:bmp.height*k});c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.78));
 }
-async function upload(key,file,preview){
+async function upload(key,file,preview,add){
   if(!file)return;say('Uploading photo…');
   try{
     const path=key+'-'+Date.now()+'.jpg';
     const up=await db.storage.from('media').upload(path,await shrink(file),{contentType:'image/jpeg'});
     if(up.error)throw up.error;
     const url=db.storage.from('media').getPublicUrl(path).data.publicUrl;
-    const r=await db.from('content').upsert({key,value:url});
+    const value=add&&original[key]?original[key]+' '+url:url;
+    const r=await db.from('content').upsert({key,value});
     if(r.error)throw r.error;
+    original[key]=value;
     preview.src=url;preview.hidden=false;say('Photo is now on the website.');
   }catch(e){say('Upload failed: '+e.message)}
 }

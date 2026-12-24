@@ -93,7 +93,7 @@ window.FIELDS=[
  {
   "key": "f7",
   "group": "Academics",
-  "label": "Lower Secondary (S1\u2013S4)",
+  "label": "Lower Secondary (S1–S4)",
   "kind": "long",
   "default": "Competency-based curriculum leading to the Uganda Certificate of Education (UCE). Core subjects include English, Mathematics, Physics, Chemistry, Biology, History and Political Education, and Geography."
  },
@@ -161,6 +161,13 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_head",
+  "group": "Photos",
+  "label": "Head Teacher's photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
   "key": "f17",
   "group": "About",
   "label": "Founded (year)",
@@ -191,9 +198,9 @@ window.FIELDS=[
  {
   "key": "f21",
   "group": "Academics",
-  "label": "Advanced Level (S5\u2013S6)",
+  "label": "Advanced Level (S5–S6)",
   "kind": "text",
-  "default": "ask the school office"
+  "default": ""
  },
  {
   "key": "f22",
@@ -242,33 +249,33 @@ window.FIELDS=[
   "group": "Admissions",
   "label": "(Confirm requirements)",
   "kind": "text",
-  "default": "Please confirm current requirements with the school office."
+  "default": ""
  },
  {
   "key": "f29",
   "group": "Admissions",
-  "label": "S1\u2013S4: Day",
+  "label": "S1–S4: Day",
   "kind": "text",
   "default": "140,000"
  },
  {
   "key": "f30",
   "group": "Admissions",
-  "label": "S1\u2013S4: Boarding",
+  "label": "S1–S4: Boarding",
   "kind": "text",
   "default": "340,000"
  },
  {
   "key": "f31",
   "group": "Admissions",
-  "label": "S5\u2013S6: Day",
+  "label": "S5–S6: Day",
   "kind": "text",
   "default": "140,000"
  },
  {
   "key": "f32",
   "group": "Admissions",
-  "label": "S5\u2013S6: Boarding",
+  "label": "S5–S6: Boarding",
   "kind": "text",
   "default": "340,000"
  },
@@ -284,21 +291,21 @@ window.FIELDS=[
   "group": "Calendar",
   "label": "Visiting days, parents' meetings and exam dates (add school events)",
   "kind": "text",
-  "default": "the school office will share these each term."
+  "default": "Visiting days, parents' meetings and exam dates are shared each term."
  },
  {
   "key": "f35",
   "group": "School Life",
   "label": "Sports",
   "kind": "text",
-  "default": "We encourage learners to take part in sport, teamwork and healthy competition. Ask us about this term's games."
+  "default": "Sports encourage teamwork, discipline, fitness and friendship among learners."
  },
  {
   "key": "f36",
   "group": "School Life",
   "label": "Clubs & Culture",
   "kind": "text",
-  "default": "We encourage learners to build talent and confidence through clubs and cultural activities. Ask us which clubs are running."
+  "default": "We encourage learners to build talent and confidence through clubs and cultural activities."
  },
  {
   "key": "f37",
@@ -312,14 +319,14 @@ window.FIELDS=[
   "group": "School Life",
   "label": "Library",
   "kind": "text",
-  "default": "We encourage a strong reading and study culture. Ask us about books and study times."
+  "default": "We encourage a strong reading and study culture."
  },
  {
   "key": "f39",
   "group": "School Life",
   "label": "Welfare",
   "kind": "text",
-  "default": "The safety and wellbeing of learners matter to us. Ask the office about meals, accommodation and health support."
+  "default": "The safety and wellbeing of learners matter to us."
  },
  {
   "key": "founders",
@@ -389,7 +396,7 @@ window.FIELDS=[
   "group": "News",
   "label": "News item 1: story",
   "kind": "long",
-  "default": "Parents and guardians are welcome to ask about places for the 2027 school year."
+  "default": "Enquiries for the 2027 school year are welcome."
  },
  {
   "key": "f48",
@@ -438,7 +445,7 @@ window.FIELDS=[
   "group": "Parents",
   "label": "Safeguarding lead: name and phone",
   "kind": "text",
-  "default": "available through the school office on 0773124646"
+  "default": "on 0773124646"
  },
  {
   "key": "f55",
@@ -452,21 +459,21 @@ window.FIELDS=[
   "group": "Parents",
   "label": "What uniform and items are needed?",
   "kind": "text",
-  "default": "Please ask the school office for the current uniform and requirements list."
+  "default": "See the requirements table under Admissions."
  },
  {
   "key": "f57",
   "group": "Parents",
   "label": "Are there bursaries?",
   "kind": "text",
-  "default": "Please ask the school office about any available support with fees."
+  "default": ""
  },
  {
   "key": "f58",
   "group": "Contacts",
   "label": "Village, sub-county or landmark",
   "kind": "text",
-  "default": "Kasokwe \u2013 Saza Road"
+  "default": "Kasokwe – Saza Road"
  },
  {
   "key": "f59",
@@ -480,7 +487,7 @@ window.FIELDS=[
   "group": "Home",
   "label": "Background video (file path or https link to an MP4)",
   "kind": "text",
-  "default": "media/hero.mp4"
+  "default": "hero.mp4"
  },
  {
   "key": "reporting",
