@@ -295,7 +295,7 @@ footer{border-top:0}
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 7</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 8</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -377,13 +377,23 @@ async function load(){
   if(/^https:\/\//.test(data.photo_campus||''))document.querySelector('header.hero').style.background='linear-gradient(#041d3d99,#041d3dcc),url('+JSON.stringify(data.photo_campus)+') center/cover';
 }
 load().catch(()=>{tidy();video('hero.mp4')});
+// open the WhatsApp app straight into the school chat; use the web link if the app does not open
+function openWA(n,text){
+  const web='https://wa.me/'+n+(text?'?text='+text:'');
+  if(!/Android|iPhone|iPad/i.test(navigator.userAgent)){location.href=web;return}
+  const t=setTimeout(()=>{if(!document.hidden)location.href=web},2500),stop=()=>clearTimeout(t);
+  addEventListener('blur',stop,{once:true});addEventListener('pagehide',stop,{once:true});
+  document.addEventListener('visibilitychange',stop,{once:true});
+  location.href='whatsapp://send?phone='+n+(text?'&text='+text:'');
+}
+document.getElementById('waLink').addEventListener('click',e=>{e.preventDefault();openWA(e.currentTarget.href.split('/').pop(),'')});
 document.getElementById('enquiry').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(),mail=e.submitter&&e.submitter.value==='mail';
   const to=mail?SCHOOL.email:SCHOOL.whatsapp;
   if(!to){document.getElementById('formNote').textContent='Online enquiries are not set up yet. Please call the school.';return}
   const text=encodeURIComponent('Name: '+v('n')+'\nPhone: '+v('p')+'\nClass: '+v('c')+'\n\n'+v('m'));
-  location.href=mail?'mailto:'+to+'?subject=School%20enquiry&body='+text:'https://wa.me/'+to+'?text='+text;
+  mail?location.href='mailto:'+to+'?subject=School%20enquiry&body='+text:openWA(to,text);
 });
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('js');
