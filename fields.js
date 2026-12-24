@@ -866,5 +866,12 @@ window.FIELDS=[
   "label": "Picture option: UACE results sheet (cover names and index numbers)",
   "kind": "photo",
   "default": ""
+ },
+ {
+  "key": "rules_pdf",
+  "group": "Parents",
+  "label": "School Rules (PDF)",
+  "kind": "pdf",
+  "default": ""
  }
 ];

@@ -59,7 +59,23 @@ async function open_(){
     const value=saved[f.key]??f.default;original[f.key]=value;
     const box=groups[f.group];
     box.append(make('label',{textContent:f.label,htmlFor:'k_'+f.key}));
-    if(f.kind==='choice'){
+    if(f.kind==='pdf'){
+      const note=make('p',{}),pick=make('input',{type:'file',accept:'application/pdf',id:'k_'+f.key});
+      const show=v=>note.textContent=v==='-'?'Removed from the website.':v?'Your uploaded PDF is on the website.':'The website is showing the first (sample) copy.';
+      const put=async v=>{const {error}=await db.from('content').upsert({key:f.key,value:v});if(error){say('Not saved: '+error.message);return}original[f.key]=v;show(v);say('Saved. Refresh the website to see it.')};
+      pick.onchange=async()=>{
+        const file=pick.files[0];if(!file)return;pick.value='';
+        if(file.type!=='application/pdf'){say('Please choose a PDF file.');return}
+        if(file.size>5*1024*1024){say('That PDF is too big. Use one under 5 MB.');return}
+        say('Uploading PDF…');
+        const path=f.key+'-'+Date.now()+'.pdf';
+        const up=await db.storage.from('media').upload(path,file,{contentType:'application/pdf'});
+        if(up.error){say('Upload failed: '+up.error.message);return}
+        await put(db.storage.from('media').getPublicUrl(path).data.publicUrl);
+      };
+      show(value);
+      box.append(note,pick,make('div',{className:'acts'},iconBtn('del','Remove from the website',()=>{if(confirm('Remove the school rules from the website?'))put('-')})));
+    }else if(f.kind==='choice'){
       const pick=make('select',{id:'k_'+f.key},make('option',{value:'video',textContent:'Moving video'}),make('option',{value:'photo',textContent:'Still photo'}));
       pick.value=value;
       pick.onchange=async()=>{say('Saving…');const {error}=await db.from('content').upsert({key:f.key,value:pick.value});
@@ -262,7 +278,7 @@ async function uploadVideo(pick){
 }
 $('editor').onsubmit=async e=>{
   e.preventDefault();
-  const rows=FIELDS.filter(f=>f.kind!=='photo').map(f=>({key:f.key,value:$('k_'+f.key).value.trim()})).filter(r=>r.value!==original[r.key]);
+  const rows=FIELDS.filter(f=>f.kind!=='photo'&&f.kind!=='pdf').map(f=>({key:f.key,value:$('k_'+f.key).value.trim()})).filter(r=>r.value!==original[r.key]);
   if(!rows.length){say('Nothing has changed.');return}
   say('Saving…');
   const {error}=await db.from('content').upsert(rows);

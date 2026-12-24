@@ -289,6 +289,7 @@ div.face.initials{display:flex;align-items:center;justify-content:center;width:1
 #waHelp{position:fixed;left:10px;right:10px;bottom:10px;z-index:3000;max-width:420px;margin:auto;background:#fff;color:#17243a;border:2px solid #128c4a;border-radius:18px;padding:14px;box-shadow:0 10px 35px #0004}
 #waHelp p{margin:0 0 8px;font-weight:700;font-size:.95rem}#waHelp a,#waHelp button{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:6px;padding:10px;border-radius:30px;border:1px solid #128c4a;background:#fff;color:#075e54;font:inherit;font-weight:700;text-decoration:none}
 @media print{#waHelp{display:none!important}}
+a.doc[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -348,7 +349,7 @@ div.face.initials{display:flex;align-items:center;justify-content:center;width:1
 <div class="extra" data-list="list_news" hidden><h3 class="h5">More news</h3><div class="extra-grid"></div></div></div></section>
 <section class="section soft-bg" id="parents"><div class="container">
 <div class="text-center mb-5"><div class="section-label">For families</div><h2 class="section-title">Parents &amp; Students</h2></div>
-<div class="row g-4"><div class="col-lg-5"><h3 class="h4" id="downloads">Downloads</h3><a class="btn btn-gold w-100 mb-3" href="apply.html">Fill the application form online</a><a class="doc" href="application-form.pdf" download><i class="fa-solid fa-file-pen"></i><span><strong>Application Form</strong><small>PDF, print and fill</small></span><b>Download</b></a><a class="doc" href="fees-and-requirements.pdf" download><i class="fa-solid fa-money-bill"></i><span><strong>Fees &amp; Requirements</strong><small>PDF, fees per term</small></span><b>Download</b></a><p class="small"></p>
+<div class="row g-4"><div class="col-lg-5"><h3 class="h4" id="downloads">Downloads</h3><a class="btn btn-gold w-100 mb-3" href="apply.html">Fill the application form online</a><a class="doc" href="application-form.pdf" download><i class="fa-solid fa-file-pen"></i><span><strong>Application Form</strong><small>PDF, print and fill</small></span><b>Download</b></a><a class="doc" href="fees-and-requirements.pdf" download><i class="fa-solid fa-money-bill"></i><span><strong>Fees &amp; Requirements</strong><small>PDF, fees per term</small></span><b>Download</b></a><a class="doc" id="rulesDoc" href="school-rules.pdf" download><i class="fa-solid fa-scale-balanced"></i><span><strong>School Rules</strong><small>PDF, sample awaiting approval</small></span><b>Download</b></a><p class="small"></p>
 <h3 class="h4 mt-4">Child Protection</h3><p>Every learner has a right to be safe. Report any concern to the school <span data-k="f54">on 0773124646</span>. The Uganda Child Helpline is 116.</p></div>
 <div class="col-lg-7"><h3 class="h4">Frequently Asked Questions</h3><details><summary>Is the school day or boarding?</summary><p><span data-k="f55">The school has both a day section and a boarding section.</span></p></details><details><summary>Can a learner join mid-year or transfer?</summary><p>Call the school about available places. Bring the latest report and a transfer letter.</p></details><details><summary>What items are needed?</summary><p><span data-k="f56">See the requirements table under Admissions.</span></p></details><details><summary>Are there bursaries?</summary><p><span class="todo" data-k="f57">[f57]</span></p></details></div></div>
 <div class="extra" data-list="list_parents" hidden><h3 class="h5">More information</h3><div class="extra-grid"></div></div></div></section>
@@ -371,7 +372,7 @@ div.face.initials{display:flex;align-items:center;justify-content:center;width:1
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 19</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 20</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -471,6 +472,12 @@ function team(data){
   box.hidden=false;document.querySelector('#staff .table-responsive').hidden=true;
   section.hidden=false;document.querySelectorAll('a[href="#staff"]').forEach(a=>(a.closest('.nav-item')||a).hidden=false);
 }
+function rules(data){
+  const a=document.getElementById('rulesDoc'),u=data.rules_pdf||'';
+  if(!a)return;
+  if(u==='-')a.hidden=true;
+  else if(/^https:\/\//.test(u)){a.href=u;a.target='_blank';a.rel='noopener';a.querySelector('small').textContent='PDF'}
+}
 function tidy(){
   const empty=el=>el&&el.querySelector('.todo')&&!el.querySelector('[data-k]:not(.todo)');
   const hide=el=>{el.hidden=true;if(el.id)document.querySelectorAll('a[href="#'+el.id+'"]').forEach(a=>(a.closest('.nav-item')||a).hidden=true)};
@@ -496,7 +503,7 @@ async function load(){
     const r=await window.supabase.createClient(c.url,c.key).from('content').select('key,value');
     if(!r.error)data=Object.fromEntries(r.data.map(x=>[x.key,x.value]));
   }
-  show(data);tidy();lists(data);team(data);pdfs(data);waRow();
+  show(data);tidy();lists(data);team(data);pdfs(data);rules(data);waRow();
   {const box=document.getElementById('advert'),img=document.getElementById('adImage'),a=document.getElementById('adLink');
    if((data.ad_title||'').trim().toLowerCase()==='off')box.hidden=true;
    if(data.photo_ad){img.src=data.photo_ad;img.hidden=false}
