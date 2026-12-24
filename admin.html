@@ -142,7 +142,7 @@ function listEditor(key,title,l1,l2,raw){
     if(error){say('Not saved: '+error.message);return}
     items=next;draw();done();say('Saved. Refresh the website to see it.');
   }
-  const EXTRA=key==='list_people'?[['q','Qualifications, e.g. B.Ed (Makerere)'],['s','Subjects or duties'],['y','At the school since (year)'],['b','About this person (short biography or message)']]:[];
+  const EXTRA=key==='list_people'?[['q','Qualifications, e.g. B.Ed (Makerere)'],['s','Role: what they do'],['y','At the school since (year)'],['b','About this person (short biography or message)']]:[];
   const more=EXTRA.map(([k,label])=>{const e=make(k==='b'?'textarea':'input',{placeholder:label,rows:4});e.setAttribute('aria-label',label);return [k,e]});
   const moreBox=make('div',{},...more.map(x=>x[1]));
   function reset(){more.forEach(x=>x[1].value='');editing=-1;one.value=two.value=pick.value='';dropPhoto=false;noPhoto.hidden=true;addText.textContent='Add item'}

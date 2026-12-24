@@ -350,6 +350,20 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_p_founders",
+  "group": "Leadership",
+  "label": "Founder: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_founders",
+  "group": "Leadership",
+  "label": "Founder: role (what they do)",
+  "kind": "long",
+  "default": "Started the school and guides its purpose."
+ },
+ {
   "key": "directors",
   "group": "Leadership",
   "label": "Director(s)",
@@ -357,11 +371,18 @@ window.FIELDS=[
   "default": ""
  },
  {
-  "key": "photo_head",
+  "key": "photo_p_directors",
   "group": "Leadership",
-  "label": "Head Teacher's photo",
+  "label": "Director: photo",
   "kind": "photo",
   "default": ""
+ },
+ {
+  "key": "role_directors",
+  "group": "Leadership",
+  "label": "Director: role (what they do)",
+  "kind": "long",
+  "default": "Oversees the running and development of the school."
  },
  {
   "key": "f40",
@@ -371,11 +392,39 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_head",
+  "group": "Leadership",
+  "label": "Head Teacher: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_f40",
+  "group": "Leadership",
+  "label": "Head Teacher: role (what they do)",
+  "kind": "long",
+  "default": "Leads teaching, discipline and the daily running of the school."
+ },
+ {
   "key": "f41",
   "group": "Leadership",
   "label": "Deputy Head Teacher: Name",
   "kind": "text",
   "default": ""
+ },
+ {
+  "key": "photo_p_f41",
+  "group": "Leadership",
+  "label": "Deputy Head Teacher: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_f41",
+  "group": "Leadership",
+  "label": "Deputy Head Teacher: role (what they do)",
+  "kind": "long",
+  "default": "Supports the Head Teacher and looks after school discipline and welfare."
  },
  {
   "key": "f42",
@@ -385,11 +434,39 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_p_f42",
+  "group": "Leadership",
+  "label": "Director of Studies: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_f42",
+  "group": "Leadership",
+  "label": "Director of Studies: role (what they do)",
+  "kind": "long",
+  "default": "Organises lessons, timetables and examinations."
+ },
+ {
   "key": "f43",
   "group": "Leadership",
   "label": "Chairperson, Board of Governors: Name",
   "kind": "text",
   "default": ""
+ },
+ {
+  "key": "photo_p_f43",
+  "group": "Leadership",
+  "label": "Chairperson, Board of Governors: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_f43",
+  "group": "Leadership",
+  "label": "Chairperson, Board of Governors: role (what they do)",
+  "kind": "long",
+  "default": "Leads the board that oversees school policy and development."
  },
  {
   "key": "f44",
@@ -399,11 +476,39 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_p_f44",
+  "group": "Leadership",
+  "label": "PTA Chairperson: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_f44",
+  "group": "Leadership",
+  "label": "PTA Chairperson: role (what they do)",
+  "kind": "long",
+  "default": "Links parents with the school."
+ },
+ {
   "key": "head_boy",
   "group": "Leadership",
   "label": "Head Boy: Name",
   "kind": "text",
   "default": ""
+ },
+ {
+  "key": "photo_p_head_boy",
+  "group": "Leadership",
+  "label": "Head Boy: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_head_boy",
+  "group": "Leadership",
+  "label": "Head Boy: role (what they do)",
+  "kind": "long",
+  "default": "Leads and represents fellow learners."
  },
  {
   "key": "head_girl",
@@ -413,25 +518,60 @@ window.FIELDS=[
   "default": ""
  },
  {
+  "key": "photo_p_head_girl",
+  "group": "Leadership",
+  "label": "Head Girl: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "role_head_girl",
+  "group": "Leadership",
+  "label": "Head Girl: role (what they do)",
+  "kind": "long",
+  "default": "Leads and represents fellow learners."
+ },
+ {
   "key": "prefects",
   "group": "Leadership",
-  "label": "Other Prefects: Names",
+  "label": "Other Prefects: one per line, e.g. Name - subject or duty",
   "kind": "long",
   "default": ""
+ },
+ {
+  "key": "role_prefects",
+  "group": "Leadership",
+  "label": "Prefect: role (what they do)",
+  "kind": "long",
+  "default": "Helps to keep order and supports fellow learners."
  },
  {
   "key": "teachers",
   "group": "Leadership",
-  "label": "Teaching Staff: Names",
+  "label": "Teaching Staff: one per line, e.g. Name - subject or duty",
   "kind": "long",
   "default": ""
  },
  {
+  "key": "role_teachers",
+  "group": "Leadership",
+  "label": "Teacher: role (what they do)",
+  "kind": "long",
+  "default": "Teaches and guides learners."
+ },
+ {
   "key": "support",
   "group": "Leadership",
-  "label": "Support Staff: Names",
+  "label": "Support Staff: one per line, e.g. Name - subject or duty",
   "kind": "long",
   "default": ""
+ },
+ {
+  "key": "role_support",
+  "group": "Leadership",
+  "label": "Support Staff: role (what they do)",
+  "kind": "long",
+  "default": "Helps the school run smoothly every day."
  },
  {
   "key": "f45",
