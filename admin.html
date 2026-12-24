@@ -95,8 +95,8 @@ async function results(form){
   }
 }
 // shrink phone photos before upload to save storage and visitors' data
-async function shrink(file){
-  const bmp=await createImageBitmap(file),k=Math.min(1,1200/Math.max(bmp.width,bmp.height));
+async function shrink(file,max=1200){
+  const bmp=await createImageBitmap(file),k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=make('canvas',{width:bmp.width*k,height:bmp.height*k});c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.78));
 }
@@ -104,7 +104,7 @@ async function upload(key,file,preview,add){
   if(!file)return;say('Uploading photo…');
   try{
     const path=key+'-'+Date.now()+'.jpg';
-    const up=await db.storage.from('media').upload(path,await shrink(file),{contentType:'image/jpeg'});
+    const up=await db.storage.from('media').upload(path,await shrink(file,/photo_ua?ce$/.test(key)?2000:1200),{contentType:'image/jpeg'});
     if(up.error)throw up.error;
     const url=db.storage.from('media').getPublicUrl(path).data.publicUrl;
     const value=add&&original[key]?original[key]+' '+url:url;

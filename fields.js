@@ -677,5 +677,40 @@ window.FIELDS=[
   "label": "Welfare card photo",
   "kind": "photo",
   "default": ""
+ },
+ {
+  "key": "photo_news1",
+  "group": "Photos",
+  "label": "News item 1: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_news2",
+  "group": "Photos",
+  "label": "News item 2: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_news3",
+  "group": "Photos",
+  "label": "News item 3: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_uce",
+  "group": "Photos",
+  "label": "UCE results sheet (cover names and index numbers first)",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_uace",
+  "group": "Photos",
+  "label": "UACE results sheet (cover names and index numbers first)",
+  "kind": "photo",
+  "default": ""
  }
 ];
