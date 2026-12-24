@@ -7,10 +7,19 @@ main{max-width:640px;margin:auto;padding:16px}label{display:block;font-weight:60
 button{background:#ffc928;color:#082653;border:0;border-radius:24px;padding:11px 22px;font-weight:700;cursor:pointer}
 details{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
 #bar{position:sticky;bottom:0;background:#fff;padding:12px;text-align:center;box-shadow:0 -4px 15px #0001}img{max-width:160px;display:block;margin-bottom:6px}#msg{position:sticky;top:0;background:#fff;z-index:5;padding:0 16px;text-align:center;font-weight:600}
+</style>
+<style>
+:root{--navy:#082653;--blue:#164e8b;--gold:#ffc928;--bg:#f3f6fb;--ink:#17243a;--muted:#6b7890;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--ink)}header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px #08265322}header strong{font-size:18px;letter-spacing:.2px}header small{display:block;color:#c7d7ed;font-weight:400;font-size:12px;margin-top:3px}button{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}button:hover{filter:brightness(.96)}main{max-width:1200px;margin:0 auto;padding:24px 18px 100px}#msg{position:sticky;top:68px;background:#fff;border:1px solid var(--line);border-radius:10px;z-index:10;padding:10px 14px;margin:0 0 16px;text-align:left;font-weight:650;color:var(--blue);min-height:0}#msg:empty{display:none}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:8px 0 22px}.welcome h1{font-size:clamp(23px,4vw,32px);margin:0 0 7px;color:var(--navy)}.welcome p{margin:0;color:var(--muted)}.pill{background:#e5f2e9;color:#21643b;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);padding:17px;border-radius:14px}.stat b{display:block;color:var(--navy);font-size:17px}.stat span{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:10px;align-items:center;margin:16px 0}.toolbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}#editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;margin:0;overflow:hidden;box-shadow:0 2px 8px #10294c05}details summary{font-weight:800;cursor:pointer;padding:17px 18px;color:var(--navy);background:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center}details summary:after{content:'＋';color:var(--blue);font-size:18px}details[open] summary:after{content:'−'}details[open] summary{background:#f8fbff;border-bottom:1px solid var(--line)}details>*:not(summary){margin-left:18px;margin-right:18px}details label{display:block;font-weight:700;margin:16px 0 6px;font-size:13px;color:#35445d}input,textarea{width:100%;padding:11px 12px;border:1px solid #c5d0e0;border-radius:9px;font:inherit;background:#fff}textarea{min-height:100px;resize:vertical}details button{margin:8px 8px 12px 0;font-size:12px;padding:9px 12px}details img{max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin:12px 0}#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 18px;text-align:center;box-shadow:0 -4px 18px #0001;z-index:15}#bar button{min-width:190px;padding:14px 22px}#login{max-width:420px;margin:45px auto;background:#fff;padding:24px;border-radius:16px;border:1px solid var(--line)}#login label{display:block;font-weight:700;margin:15px 0 6px}#login button{width:100%;margin-top:10px}.hint{font-size:12px;color:var(--muted);padding-bottom:14px}.section-icon{font-size:18px;margin-right:8px}
+details>label{margin-left:18px;margin-right:18px}details>input,details>textarea{width:calc(100% - 36px)}details>button{margin-left:18px;margin-right:0}details>img{margin-left:18px}details>p{overflow-wrap:anywhere}
+@media(max-width:700px){main{padding:16px 12px 100px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.welcome{align-items:flex-start;flex-direction:column}#editor{grid-template-columns:1fr}.toolbar{flex-direction:column;align-items:stretch}.toolbar input{width:100%}header{padding:13px 15px}}
 </style></head><body>
-<header><strong>Website Admin</strong><button id="out" hidden>Sign out</button></header>
+<header><div><strong>Kasokwe School Admin</strong><small>Website content management</small></div><button id="out" hidden>Sign out</button></header>
 <p id="msg" role="status"></p>
 <main>
+<div class="welcome"><div><h1>Website dashboard</h1><p>Manage school information, admissions, news, photos and results in one place.</p></div><span class="pill">● Admin workspace</span></div>
+<div class="stats"><div class="stat"><b>Website content</b><span>Text and school details</span></div><div class="stat"><b>Photos & media</b><span>Gallery and school imagery</span></div><div class="stat"><b>Results & updates</b><span>Examination results and news</span></div></div>
+<div class="toolbar" id="tools" hidden><input id="searchFields" type="search" placeholder="Search admin fields e.g. fees, head teacher, term dates"><button type="button" id="openAll">Expand sections</button><button type="button" id="closeAll">Collapse sections</button></div>
 <form id="login" hidden><label for="email">Email</label><input id="email" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><p><button>Sign in</button></p></form>
 <form id="editor" hidden></form>
 </main>
@@ -40,7 +49,7 @@ async function open_(){
   const {data,error}=await db.from('content').select('key,value');
   if(error){say(error.message);return}
   const saved=Object.fromEntries(data.map(x=>[x.key,x.value]));
-  const form=$('editor');form.replaceChildren();
+  const form=$('editor');form.replaceChildren();$('tools').hidden=false;
   const groups={};
   for(const f of FIELDS){
     if(!groups[f.group]){groups[f.group]=make('details',{},make('summary',{textContent:f.group}));form.append(groups[f.group])}
@@ -138,5 +147,8 @@ $('editor').onsubmit=async e=>{
   if(error){say('Not saved: '+error.message);return}
   rows.forEach(r=>original[r.key]=r.value);say('Saved. Refresh the website to see the changes.');
 };
+$('searchFields').oninput=()=>{const q=$('searchFields').value.toLowerCase();for(const d of $('editor').querySelectorAll('details')){let hit=d.querySelector('summary').textContent.toLowerCase().includes(q);for(const el of d.querySelectorAll('label,input,textarea'))if((el.textContent||el.value||'').toLowerCase().includes(q))hit=true;d.hidden=!!q&&!hit;if(q&&hit)d.open=true}};
+$('openAll').onclick=()=>document.querySelectorAll('#editor details').forEach(d=>d.open=true);
+$('closeAll').onclick=()=>document.querySelectorAll('#editor details').forEach(d=>d.open=false);
 start().catch(e=>say(e.message));
 </script></body></html>
