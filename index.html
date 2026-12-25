@@ -338,6 +338,10 @@ details.drop>.extra-grid{margin-top:12px}
 #lightbox .lb-back{top:14px;left:14px}#lightbox .lb-prev{bottom:18px;left:18px}#lightbox .lb-next{bottom:18px;right:18px}
 #lightbox .lb-count{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#fff;pointer-events:none}
 main img,section img{cursor:zoom-in}
+#performers{background:#fffaf0}#performers .extra-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:20px}
+#performers .extra-item{flex:1 1 220px;max-width:300px;text-align:center;padding:20px 16px;border-radius:20px;border:3px solid #e0a800;background:linear-gradient(160deg,#0b2450,#16458f);color:#fff;box-shadow:0 8px 22px #0003;overflow-wrap:anywhere}
+#performers .extra-item strong{display:block;font-size:1.15rem;color:#ffd54a}#performers .extra-item span{display:block;color:#fff}
+#performers .star{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #ffd54a;margin:0 auto 12px}
 </style>
 </head>
 <body>
@@ -392,6 +396,10 @@ main img,section img{cursor:zoom-in}
 <div class="text-center mb-5"><div class="section-label">Our people</div><h2 class="section-title">Leadership &amp; Governance</h2></div>
 <div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">School leadership</caption><thead><tr><th scope="col">Role</th><th scope="col">Name</th></tr></thead><tbody><tr><td>Founder(s)</td><td><span class="todo" data-k="founders">[names]</span></td></tr><tr><td>Director(s)</td><td><span class="todo" data-k="directors">[names]</span></td></tr><tr><td>Head Teacher</td><td><span class="todo" data-k="f40">[name]</span></td></tr><tr><td>Deputy Head Teacher</td><td><span class="todo" data-k="f41">[name]</span></td></tr><tr><td>Director of Studies</td><td><span class="todo" data-k="f42">[name]</span></td></tr><tr><td>Chairperson, Board of Governors</td><td><span class="todo" data-k="f43">[name]</span></td></tr><tr><td>PTA Chairperson</td><td><span class="todo" data-k="f44">[name]</span></td></tr><tr><td>Head Boy</td><td><span class="todo" data-k="head_boy" style="white-space:pre-line">[names]</span></td></tr><tr><td>Head Girl</td><td><span class="todo" data-k="head_girl" style="white-space:pre-line">[names]</span></td></tr><tr><td>Other Prefects</td><td><span class="todo" data-k="prefects" style="white-space:pre-line">[names]</span></td></tr><tr><td>Teaching Staff</td><td><span class="todo" data-k="teachers" style="white-space:pre-line">[names]</span></td></tr><tr><td>Support Staff</td><td><span class="todo" data-k="support" style="white-space:pre-line">[names]</span></td></tr></tbody></table></div>
 <div class="extra" data-list="list_people" hidden><h3 class="h5">Our Leaders and Staff</h3><div class="extra-grid"></div></div></div></section>
+<section class="section" id="performers" hidden><div class="container text-center">
+<h2 class="section-title">Our Best Candidates</h2>
+<div data-list="list_top" hidden><div class="extra-grid"></div></div>
+</div></section>
 <section class="section" id="news"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Stay informed</div><h2 class="section-title">News &amp; Events</h2></div>
 <div class="row g-4"><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news1" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f45">December 2026</span></div><h3 class="mt-2"><span data-k="f46">Admissions enquiries for 2027</span></h3><p class="mb-0"><span data-k="f47">Enquiries for the 2027 school year are welcome.</span></p></article></div><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news2" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f48">1 February 2027</span></div><h3 class="mt-2"><span data-k="f49">Term One begins</span></h3><p class="mb-0"><span data-k="f50">Term One opens on Monday, 1 February 2027, according to the national school calendar.</span></p></article></div><div class="col-md-4"><article class="news-card p-4"><img class="shot" data-shot="news3" alt="News photo" loading="lazy" hidden><div class="news-date"><span data-k="f51">February 2027</span></div><h3 class="mt-2"><span data-k="f52">New learners report</span></h3><p class="mb-0"><span data-k="f53">New Senior One learners report on 15 February and new Senior Five learners on 22 February.</span></p></article></div></div>
@@ -421,7 +429,7 @@ main img,section img{cursor:zoom-in}
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 27</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 28</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -467,7 +475,7 @@ function lists(data){
     box.querySelector('.extra-grid').replaceChildren(...items.map(it=>{
       const c=document.createElement('div'),t=document.createElement('strong'),d=document.createElement('span');
       c.className='extra-item';t.textContent=String(it.t||'');d.textContent=String(it.d||'');
-      if(/^https:\/\//.test(it.p||'')){const i=document.createElement('img');i.src=it.p;i.alt=t.textContent+' '+d.textContent;i.loading='lazy';i.className=box.dataset.list==='list_people'?'face':'cover';c.append(i)}
+      if(/^https:\/\//.test(it.p||'')){const i=document.createElement('img');i.src=it.p;i.alt=t.textContent+' '+d.textContent;i.loading='lazy';i.className=box.dataset.list==='list_people'?'face':box.dataset.list==='list_top'?'star':'cover';c.append(i)}
       c.append(t,d);return c}));
     box.hidden=false;
     // show the section and its menu link again if it was hidden for being empty

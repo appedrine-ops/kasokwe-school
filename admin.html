@@ -135,7 +135,7 @@ function iconBtn(name,label,fn){
   return b;
 }
 // extra items the admin adds; each list is saved as soon as it changes
-const LISTS=[['Home','list_links','Add link buttons','Button name, e.g. Pay fees','Web address, e.g. https://...'],['Exam Results','list_results','Writing option: type the results','Year and exam, e.g. 2025 UCE','Results summary'],['Admissions','list_admissions','Add fees or requirements','Item, e.g. Uniform','Amount or details'],
+const LISTS=[['Home','list_links','Add link buttons','Button name, e.g. Pay fees','Web address, e.g. https://...'],['Exam Results','list_results','Writing option: type the results','Year and exam, e.g. 2025 UCE','Results summary'],['Exam Results','list_top','Best candidates (UCE and UACE)','Candidate name','Exam, year and result, e.g. UACE 2025: 18 points'],['Admissions','list_admissions','Add fees or requirements','Item, e.g. Uniform','Amount or details'],
 ['Calendar','list_calendar','Add dates or events','Event','Date'],
 ['News','list_news','Add news','Headline','Details'],
 ['Leadership','list_people','Leader and staff profiles','Title, e.g. Head Teacher','Full name'],
@@ -147,9 +147,9 @@ function listEditor(key,title,l1,l2,raw){
   const rows=make('div'),one=make('input',{placeholder:l1}),two=make('textarea',{placeholder:l2,rows:2});
   one.setAttribute('aria-label',l1);two.setAttribute('aria-label',l2);
   let editing=-1,busy=false,dropPhoto=false;
-  const hasPhoto=key==='list_news'||key==='list_people';
+  const hasPhoto=key==='list_news'||key==='list_people'||key==='list_top';
   const pick=make('input',{type:'file',accept:'image/*'}),noPhoto=make('button',{type:'button',textContent:'Remove this photo',hidden:true});
-  const photoBox=make('div',{hidden:!hasPhoto},make('p',{className:'hint',textContent:key==='list_people'?'Photo of this person (optional)':'News photo (optional)'}),pick,noPhoto);
+  const photoBox=make('div',{hidden:!hasPhoto},make('p',{className:'hint',textContent:key==='list_top'?'Candidate photo (optional)':key==='list_people'?'Photo of this person (optional)':'News photo (optional)'}),pick,noPhoto);
   noPhoto.onclick=()=>{dropPhoto=true;noPhoto.hidden=true;say('Now tap Save item to remove the photo.')};
   const addText=make('span',{textContent:'Add item'}),add=iconBtn('add','Add item',submit);add.append(addText);add.classList.add('wide');
   async function store(next,done){
@@ -185,7 +185,7 @@ function listEditor(key,title,l1,l2,raw){
   }
   // link buttons: pick a common destination, or type any web address
   if(key==='list_links'){
-    const where=make('select',{},...[['','Choose where the button goes'],['apply.html','Application form'],['#admissions','Fees and admissions'],['#calendar','Term dates'],['#academics','Academics'],['#life','School life'],['#news','News'],['#contact','Contacts'],['school-rules.pdf','School rules']].map(([value,textContent])=>make('option',{value,textContent})));
+    const where=make('select',{},...[['','Choose where the button goes'],['apply.html','Application form'],['#admissions','Fees and admissions'],['#calendar','Term dates'],['#academics','Academics'],['#life','School life'],['#news','News'],['#performers','Best candidates'],['#contact','Contacts'],['school-rules.pdf','School rules']].map(([value,textContent])=>make('option',{value,textContent})));
     where.setAttribute('aria-label','Where the button goes');where.onchange=()=>{if(where.value)two.value=where.value;where.value=''};
     moreBox.append(where);
   }
