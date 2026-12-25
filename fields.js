@@ -873,5 +873,26 @@ window.FIELDS=[
   "label": "School Rules (PDF)",
   "kind": "pdf",
   "default": ""
+ },
+ {
+  "key": "photo_academic1",
+  "group": "Academics",
+  "label": "Lower Secondary card: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_academic2",
+  "group": "Academics",
+  "label": "Advanced Level card: photo",
+  "kind": "photo",
+  "default": ""
+ },
+ {
+  "key": "photo_academic3",
+  "group": "Academics",
+  "label": "Learner Support card: photo",
+  "kind": "photo",
+  "default": ""
  }
 ];

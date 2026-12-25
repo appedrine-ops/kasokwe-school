@@ -301,6 +301,43 @@ details.drop[open]>summary::after,#combos .subj[open]>summary::after{content:'\2
 details.drop>.extra-grid{margin-top:12px}
 #combos details.subj{height:auto;border:0}#combos{align-items:flex-start}
 [data-list="list_people"] .extra-grid[hidden]{display:none}
+
+
+/* style B: bold colour cards */
+.program-card .shot{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;margin-bottom:14px;grid-column:1/-1;position:relative;z-index:1}
+.program-card .shot[hidden]{display:none!important}
+.program-card .wm{position:absolute;right:-14px;bottom:-24px;font-size:9rem;color:#fff;opacity:.16;pointer-events:none}
+#about .program-card,#academics .program-card{display:block!important;position:relative;overflow:hidden;border:0!important;border-radius:22px;background:linear-gradient(140deg,#0d47a1,#1e88e5)!important;color:#fff}
+#about .row>div:nth-child(2)>.program-card,#academics .row>div:nth-child(2)>.program-card{background:linear-gradient(140deg,#a32f0b,#d96500)!important}
+#about .row>div:nth-child(3)>.program-card,#academics .row>div:nth-child(3)>.program-card{background:linear-gradient(140deg,#00564a,#0d8a5e)!important}
+#about .program-card .program-icon,#academics .program-card .program-icon{background:none!important;color:#ffd21f;width:auto;height:auto;margin:0 0 10px!important;justify-content:flex-start;font-size:2.2rem;box-shadow:none}
+#about .program-card .program-icon i,#academics .program-card .program-icon i{color:#ffd21f}
+#about .program-card h3,#academics .program-card h3{color:#fff!important;margin:0 0 8px!important;position:relative}
+#about .program-card p,#academics .program-card p,#academics .program-card small{color:#fff!important;margin:0;position:relative}
+
+#life .program-card,#life .row>div:nth-child(6n+1)>.program-card{border:0!important;border-radius:22px;color:#fff;background:linear-gradient(140deg,#0d47a1,#1e88e5)!important}
+#life .row>div:nth-child(6n+2)>.program-card{background:linear-gradient(140deg,#a32f0b,#d96500)!important}
+#life .row>div:nth-child(6n+3)>.program-card{background:linear-gradient(140deg,#00564a,#0d8a5e)!important}
+#life .row>div:nth-child(6n+4)>.program-card{background:linear-gradient(140deg,#5b1686,#8e24aa)!important}
+#life .row>div:nth-child(6n+5)>.program-card{background:linear-gradient(140deg,#8e0e45,#c2185b)!important}
+#life .row>div:nth-child(6n+6)>.program-card{background:linear-gradient(140deg,#5d4300,#946c00)!important}
+#life .program-card h3,#life .program-card p,#life .program-card span:not(.tag),#life .program-card div{color:#fff!important}
+#life .program-card::before{color:#ffd21f!important}
+#life .program-card .chip{background:#fff!important;color:#14304f!important}
+#life .program-card *:not(.tag):not(.chip):not(img):not(figure){color:#fff!important}
+#life .program-card::after{color:#ffd21f}
+#life .program-card [class*="label"],#life .program-card small{color:#ffd21f!important}
+#life .program-card h3:before{color:#ffd21f!important}
+#quickLinks[hidden]{display:none}#quickLinks{padding:16px 12px;background:#fffaf0}
+#quickLinks div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:auto}
+#quickLinks a{flex:1 1 140px;max-width:260px;text-align:center;padding:13px 16px;border-radius:14px;color:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(140deg,#0d47a1,#1e88e5)}
+#quickLinks a:nth-child(3n+2){background:linear-gradient(140deg,#a32f0b,#d96500)}#quickLinks a:nth-child(3n){background:linear-gradient(140deg,#00564a,#0d8a5e)}
+#lightbox{position:fixed;inset:0;z-index:4000;background:#000000f7;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#lightbox[hidden]{display:none}#lightbox img{width:100%;height:78vh;object-fit:contain;user-select:none}
+#lightbox button{position:absolute;border:0;border-radius:30px;background:#fff;color:#0b2450;font-weight:700;padding:11px 18px;box-shadow:0 3px 12px #0006}
+#lightbox .lb-back{top:14px;left:14px}#lightbox .lb-prev{bottom:18px;left:18px}#lightbox .lb-next{bottom:18px;right:18px}
+#lightbox .lb-count{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#fff;pointer-events:none}
+main img,section img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -321,6 +358,7 @@ details.drop>.extra-grid{margin-top:12px}
 <p data-k="f2">A community secondary school in Kaliro, Uganda, serving learners from Senior One to Senior Six.</p>
 <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-gold btn-lg" href="apply.html">Apply for 2027</a><a class="btn btn-outline-light btn-lg" href="#contact">Visit Us</a></div>
 </div></header>
+<nav id="quickLinks" aria-label="Quick links" hidden><div></div></nav>
 <div class="soft-bg py-4 quick"><div class="container"><div class="row g-3"><div class="col-6 col-lg-3"><a href="apply.html"><i aria-hidden="true" class="fa-solid fa-file-pen"></i>How to Apply</a></div><div class="col-6 col-lg-3"><a href="#fees"><i aria-hidden="true" class="fa-solid fa-money-bill"></i>Fees</a></div><div class="col-6 col-lg-3"><a href="#calendar"><i aria-hidden="true" class="fa-solid fa-calendar-days"></i>Term Dates</a></div><div class="col-6 col-lg-3"><a href="#downloads"><i aria-hidden="true" class="fa-solid fa-download"></i>Downloads</a></div></div></div></div>
 <section class="ad" id="advert" aria-label="Advertisement"><div class="container"><div class="ad-box"><span class="ad-label">Advertisement</span>
 <img id="adImage" alt="" hidden><h2 data-k="ad_title">Join Kasokwe in 2027</h2><p data-k="ad_text">Admissions enquiries are welcome for day and boarding learners, Senior One to Senior Six.</p><a class="btn btn-gold" id="adLink" href="apply.html">Find out more</a></div></div></section>
@@ -329,11 +367,11 @@ details.drop>.extra-grid{margin-top:12px}
 <div class="row g-4 mb-4"><div class="col-lg-7"><h3 class="h4">Head Teacher's Message</h3><img id="headPhoto" alt="Head Teacher" hidden style="width:140px;height:140px;border-radius:50%;object-fit:cover;object-position:top;display:block;margin:0 auto 1rem">
 <p data-k="f3">Welcome to Kasokwe Community High School. We aim to give every learner a safe, supportive place to grow academically, socially and personally, in partnership with parents and our community.</p>
 <p class="mb-0"><strong><span class="todo" data-k="f16">[Head Teacher's name]</span></strong>, Head Teacher<br/><small></small></p></div>
-<div class="col-lg-5"><h3 class="h4">Key Facts</h3><ul class="feature-list mt-0"><li>Founded: <span class="todo" data-k="f17">[year]</span></li><li>Type: <span data-k="f18">Day and boarding</span></li><li>Registration: <span class="todo" data-k="f19">[Ministry of Education registration number]</span></li><li>UNEB centre number: <span class="todo" data-k="f20">[centre number]</span></li><li>Motto: We Are Family</li></ul></div></div><div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-eye"></i></div><h3>Our Vision</h3><p class="mb-0" data-k="f4">A community where every learner discovers their strengths and is ready for a brighter future.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-bullseye"></i></div><h3>Our Mission</h3><p class="mb-0" data-k="f5">To provide quality, inclusive secondary education that builds knowledge, skills and character.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-handshake"></i></div><h3>Our Values</h3><p class="mb-0" data-k="f6">Discipline, respect, integrity, hard work and community service.</p></div></div></div>
+<div class="col-lg-5"><h3 class="h4">Key Facts</h3><ul class="feature-list mt-0"><li>Founded: <span class="todo" data-k="f17">[year]</span></li><li>Type: <span data-k="f18">Day and boarding</span></li><li>Registration: <span class="todo" data-k="f19">[Ministry of Education registration number]</span></li><li>UNEB centre number: <span class="todo" data-k="f20">[centre number]</span></li><li>Motto: We Are Family</li></ul></div></div><div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-eye"></i></div><i class="wm fa-solid fa-eye" aria-hidden="true"></i><h3>Our Vision</h3><p class="mb-0" data-k="f4">A community where every learner discovers their strengths and is ready for a brighter future.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-bullseye"></i></div><i class="wm fa-solid fa-bullseye" aria-hidden="true"></i><h3>Our Mission</h3><p class="mb-0" data-k="f5">To provide quality, inclusive secondary education that builds knowledge, skills and character.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-handshake"></i></div><i class="wm fa-solid fa-handshake" aria-hidden="true"></i><h3>Our Values</h3><p class="mb-0" data-k="f6">Discipline, respect, integrity, hard work and community service.</p></div></div></div>
 </div></section>
 <section class="section soft-bg" id="academics"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Learning for life</div><h2 class="section-title">Academics</h2></div>
-<div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-book-open"></i></div><h3>Lower Secondary (S1–S4)</h3><p class="mb-0" data-k="f7">Competency-based curriculum leading to the Uganda Certificate of Education (UCE). Core subjects include English, Mathematics, Physics, Chemistry, Biology, History and Political Education, and Geography.</p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i></div><h3>Advanced Level (S5–S6)</h3><p class="mb-0">Leads to the Uganda Advanced Certificate of Education (UACE): principal subjects plus General Paper and a subsidiary subject.<small class="d-block">Combinations offered: <span class="todo" data-k="f21">[f21]</span></small></p></div></div><div class="col-md-4"><div class="program-card p-4"><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-life-ring"></i></div><h3>Learner Support</h3><p class="mb-0" data-k="f8">Class teachers, career guidance, counselling and extra help for learners who need it.</p></div></div></div><div class="extra" data-list="list_results" hidden><h3 class="h5">Examination Results</h3><div class="extra-grid"></div></div><div class="extra" id="pdfs" hidden><h3 class="h5">Results to Download (PDF)</h3><div class="extra-grid"></div></div><div class="row g-3 mt-2" id="sheets" hidden><div class="col-md-6" hidden><h3 class="h5">UCE Results</h3><a target="_blank" rel="noopener"><img class="shot" data-shot="uce" alt="UCE results sheet" loading="lazy"></a></div><div class="col-md-6" hidden><h3 class="h5">UACE Results</h3><a target="_blank" rel="noopener"><img class="shot" data-shot="uace" alt="UACE results sheet" loading="lazy"></a></div><p class="small col-12">Tap a picture to see it full size.</p></div><div class="row g-3 mt-2" id="combos"><div class="col-lg-4"><details class="subj" style="--c:#0d47a1"><summary>Common UACE Science Combinations</summary><div data-k="combos_sci"><span class="chip">PCM: Physics, Chemistry, Mathematics</span><span class="chip">PCB: Physics, Chemistry, Biology</span><span class="chip">BCM: Biology, Chemistry, Mathematics</span><span class="chip">BCA: Biology, Chemistry, Agriculture</span><span class="chip">PEM: Physics, Economics, Mathematics</span></div></details></div><div class="col-lg-4"><details class="subj" style="--c:#6a1b9a"><summary>Common UACE Arts Combinations</summary><div data-k="combos_arts"><span class="chip">HEG: History, Economics, Geography</span><span class="chip">HEL: History, Economics, Literature</span><span class="chip">MEG: Mathematics, Economics, Geography</span><span class="chip">HED: History, Economics, Divinity</span><span class="chip">DEG: Divinity, Economics, Geography</span></div></details></div><div class="col-lg-4"><details class="subj" style="--c:#075e54"><summary>UCE Elective Subjects</summary><div data-k="uce_electives"><span class="chip">Agriculture</span><span class="chip">Entrepreneurship</span><span class="chip">ICT</span><span class="chip">Art and Design</span><span class="chip">Kiswahili</span><span class="chip">Religious Education</span><span class="chip">Literature in English</span></div></details></div><p class="small col-12">These are common choices under the Uganda curriculum. UACE also includes General Paper and either Subsidiary Mathematics or Subsidiary ICT.</p></div><div class="mt-4"><div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">National examination results</caption><thead><tr><th scope="col">Year</th><th scope="col">UCE summary</th><th scope="col">UACE summary</th></tr></thead><tbody><tr><td><span class="todo" data-k="f22">[year]</span></td><td><span class="todo" data-k="f23">[verified UNEB results]</span></td><td><span class="todo" data-k="f24">[verified UNEB results]</span></td></tr><tr><td><span class="todo" data-k="f25">[year]</span></td><td><span class="todo" data-k="f26">[verified UNEB results]</span></td><td><span class="todo" data-k="f27">[verified UNEB results]</span></td></tr></tbody></table></div></div>
+<div class="row g-4"><div class="col-md-4"><div class="program-card p-4"><img class="shot" data-shot="academic1" alt="" loading="lazy" hidden><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-book-open"></i></div><i class="wm fa-solid fa-book-open" aria-hidden="true"></i><h3>Lower Secondary (S1–S4)</h3><p class="mb-0" data-k="f7">Competency-based curriculum leading to the Uganda Certificate of Education (UCE). Core subjects include English, Mathematics, Physics, Chemistry, Biology, History and Political Education, and Geography.</p></div></div><div class="col-md-4"><div class="program-card p-4"><img class="shot" data-shot="academic2" alt="" loading="lazy" hidden><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i></div><i class="wm fa-solid fa-graduation-cap" aria-hidden="true"></i><h3>Advanced Level (S5–S6)</h3><p class="mb-0">Leads to the Uganda Advanced Certificate of Education (UACE): principal subjects plus General Paper and a subsidiary subject.<small class="d-block">Combinations offered: <span class="todo" data-k="f21">[f21]</span></small></p></div></div><div class="col-md-4"><div class="program-card p-4"><img class="shot" data-shot="academic3" alt="" loading="lazy" hidden><div class="program-icon"><i aria-hidden="true" class="fa-solid fa-life-ring"></i></div><i class="wm fa-solid fa-life-ring" aria-hidden="true"></i><h3>Learner Support</h3><p class="mb-0" data-k="f8">Class teachers, career guidance, counselling and extra help for learners who need it.</p></div></div></div><div class="extra" data-list="list_results" hidden><h3 class="h5">Examination Results</h3><div class="extra-grid"></div></div><div class="extra" id="pdfs" hidden><h3 class="h5">Results to Download (PDF)</h3><div class="extra-grid"></div></div><div class="row g-3 mt-2" id="sheets" hidden><div class="col-md-6" hidden><h3 class="h5">UCE Results</h3><a target="_blank" rel="noopener"><img class="shot" data-shot="uce" alt="UCE results sheet" loading="lazy"></a></div><div class="col-md-6" hidden><h3 class="h5">UACE Results</h3><a target="_blank" rel="noopener"><img class="shot" data-shot="uace" alt="UACE results sheet" loading="lazy"></a></div><p class="small col-12">Tap a picture to see it full size.</p></div><div class="row g-3 mt-2" id="combos"><div class="col-lg-4"><details class="subj" style="--c:#0d47a1"><summary>Common UACE Science Combinations</summary><div data-k="combos_sci"><span class="chip">PCM: Physics, Chemistry, Mathematics</span><span class="chip">PCB: Physics, Chemistry, Biology</span><span class="chip">BCM: Biology, Chemistry, Mathematics</span><span class="chip">BCA: Biology, Chemistry, Agriculture</span><span class="chip">PEM: Physics, Economics, Mathematics</span></div></details></div><div class="col-lg-4"><details class="subj" style="--c:#6a1b9a"><summary>Common UACE Arts Combinations</summary><div data-k="combos_arts"><span class="chip">HEG: History, Economics, Geography</span><span class="chip">HEL: History, Economics, Literature</span><span class="chip">MEG: Mathematics, Economics, Geography</span><span class="chip">HED: History, Economics, Divinity</span><span class="chip">DEG: Divinity, Economics, Geography</span></div></details></div><div class="col-lg-4"><details class="subj" style="--c:#075e54"><summary>UCE Elective Subjects</summary><div data-k="uce_electives"><span class="chip">Agriculture</span><span class="chip">Entrepreneurship</span><span class="chip">ICT</span><span class="chip">Art and Design</span><span class="chip">Kiswahili</span><span class="chip">Religious Education</span><span class="chip">Literature in English</span></div></details></div><p class="small col-12">These are common choices under the Uganda curriculum. UACE also includes General Paper and either Subsidiary Mathematics or Subsidiary ICT.</p></div><div class="mt-4"><div class="table-responsive"><table class="table table-bordered bg-white align-middle"><caption class="caption-top fw-bold">National examination results</caption><thead><tr><th scope="col">Year</th><th scope="col">UCE summary</th><th scope="col">UACE summary</th></tr></thead><tbody><tr><td><span class="todo" data-k="f22">[year]</span></td><td><span class="todo" data-k="f23">[verified UNEB results]</span></td><td><span class="todo" data-k="f24">[verified UNEB results]</span></td></tr><tr><td><span class="todo" data-k="f25">[year]</span></td><td><span class="todo" data-k="f26">[verified UNEB results]</span></td><td><span class="todo" data-k="f27">[verified UNEB results]</span></td></tr></tbody></table></div></div>
 </div></section>
 <section class="section" id="admissions"><div class="container">
 <div class="text-center mb-5"><div class="section-label">Join us</div><h2 class="section-title" data-k="admissions_title">Admissions 2027</h2></div>
@@ -383,7 +421,7 @@ details.drop>.extra-grid{margin-top:12px}
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 21</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 27</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -503,6 +541,19 @@ function rules(data){
   if(u==='-')a.hidden=true;
   else if(/^https:\/\//.test(u)){a.href=u;a.target='_blank';a.rel='noopener';a.querySelector('small').textContent='PDF'}
 }
+// buttons the admin creates under Home
+function links(data){
+  let items=[];try{items=JSON.parse(data.list_links||'[]')}catch(e){}
+  const box=document.getElementById('quickLinks');
+  const made=(Array.isArray(items)?items:[]).map(it=>{
+    let to=String(it.d||'').trim();if(/^www\./i.test(to))to='https://'+to;
+    if(!it.t||!/^(https?:\/\/|tel:|mailto:|#[\w-]+$|[\w-]+\.(html|pdf)$)/i.test(to))return null;
+    const a=document.createElement('a');a.href=to;a.textContent=String(it.t);
+    if(/^http/i.test(to)){a.target='_blank';a.rel='noopener'}
+    return a}).filter(Boolean);
+  if(!made.length)return;
+  box.querySelector('div').replaceChildren(...made);box.hidden=false;
+}
 function tidy(){
   const empty=el=>el&&el.querySelector('.todo')&&!el.querySelector('[data-k]:not(.todo)');
   const hide=el=>{el.hidden=true;if(el.id)document.querySelectorAll('a[href="#'+el.id+'"]').forEach(a=>(a.closest('.nav-item')||a).hidden=true)};
@@ -515,12 +566,12 @@ function tidy(){
 }
 function downloads(){
   if(!location.protocol.startsWith('http'))return;
-  document.querySelectorAll('a.doc').forEach(a=>fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)missing(a)}).catch(()=>missing(a)));
+  document.querySelectorAll('a.doc').forEach(a=>fetch(a.getAttribute('href'),{method:'HEAD'}).then(r=>{if(r.status===404)missing(a)}).catch(()=>{}));
   function missing(a){const s=document.createElement('span');s.className='d-block mb-2';s.textContent=a.querySelector('strong').textContent+': call 0773124646';a.replaceWith(s)}
 }
 downloads();
 // some file previews block embedded maps, so only load it on the live site
-if(/\.(github\.io|pages\.dev)$/.test(location.hostname)){const f=document.querySelector('iframe[data-src]');f.src=f.dataset.src;f.hidden=false}
+if(location.protocol==='https:'){const f=document.querySelector('iframe[data-src]');f.src=f.dataset.src;f.hidden=false}
 async function load(){
   let data={};
   const c=window.CONFIG||{};
@@ -528,7 +579,7 @@ async function load(){
     const r=await window.supabase.createClient(c.url,c.key).from('content').select('key,value');
     if(!r.error)data=Object.fromEntries(r.data.map(x=>[x.key,x.value]));
   }
-  show(data);tidy();lists(data);team(data);pdfs(data);rules(data);waRow();
+  show(data);tidy();lists(data);team(data);links(data);pdfs(data);rules(data);waRow();
   {const box=document.getElementById('advert'),img=document.getElementById('adImage'),a=document.getElementById('adLink');
    if((data.ad_title||'').trim().toLowerCase()==='off')box.hidden=true;
    if(data.photo_ad){img.src=data.photo_ad;img.hidden=false}
@@ -589,6 +640,38 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 document.querySelectorAll('#mainNav .nav-link').forEach(l=>l.addEventListener('click',()=>{const m=document.getElementById('mainNav');if(m.classList.contains('show'))bootstrap.Collapse.getOrCreateInstance(m).hide()}));
 const up=document.querySelector('.back-top');
 addEventListener('scroll',()=>up.classList.toggle('on',scrollY>600),{passive:true});
+</script>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<img alt=""><button type="button" class="lb-back">&larr; Back</button><button type="button" class="lb-prev" aria-label="Previous photo">&lsaquo;</button><span class="lb-count"></span><button type="button" class="lb-next" aria-label="Next photo">&rsaquo;</button></div>
+<script>
+// tap any photo to see it full screen
+(()=>{
+  const box=document.getElementById('lightbox'),big=box.querySelector('img'),q=s=>box.querySelector(s);
+  let set=[],at=0,x=null,y=0;
+  const usable=i=>!i.closest('#lightbox,nav,header,footer')&&!['badge','heroBadge'].includes(i.id)&&i.getAttribute('src');
+  function draw(){big.src=set[at].src;big.alt=set[at].alt;q('.lb-count').textContent=set.length>1?(at+1)+' / '+set.length:'';q('.lb-prev').hidden=q('.lb-next').hidden=set.length<2}
+  function step(n){at=(at+n+set.length)%set.length;draw()}
+  function hide(){box.hidden=true;document.body.style.overflow=''}
+  function close(){history.state&&history.state.photo?history.back():hide()}
+  document.addEventListener('click',e=>{
+    const i=e.target.closest('img');if(!i||!usable(i))return;
+    e.preventDefault();
+    const group=i.closest('section')||document.body;
+    set=[...group.querySelectorAll('img')].filter(m=>usable(m)&&m.offsetParent);at=Math.max(0,set.indexOf(i));
+    draw();box.hidden=false;document.body.style.overflow='hidden';
+    history.pushState({photo:1},'');q('.lb-back').focus();
+  });
+  addEventListener('popstate',hide);
+  q('.lb-back').onclick=close;q('.lb-prev').onclick=()=>step(-1);q('.lb-next').onclick=()=>step(1);
+  box.onclick=e=>{if(e.target===box)close()};
+  addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+  box.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});
+  box.addEventListener('touchend',e=>{
+    if(x===null||(window.visualViewport&&visualViewport.scale>1.05))return;
+    const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90)close();
+  });
+})();
 </script>
 </body>
 </html>

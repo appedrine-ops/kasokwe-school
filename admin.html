@@ -14,6 +14,7 @@ details{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}summa
 details>label{margin-left:18px;margin-right:18px}details>input,details>textarea{width:calc(100% - 36px)}details>button{margin-left:18px;margin-right:0}details>img{margin-left:18px}details>p{overflow-wrap:anywhere}
 .acts{display:flex;gap:10px;margin-top:8px;margin-bottom:6px}details button.icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;margin:0;border-radius:10px}details button.icon.edit{background:#e3eefc;color:#0d47a1}details button.icon.del{background:#fde8e8;color:#b91c1c}details button.icon.undo{background:#eef2f7;color:#334155}details button.icon.add{background:#128c4a;color:#fff;width:100%;margin-top:8px}
 .item{flex-wrap:wrap}details .item img.thumb{width:44px;height:44px;object-fit:cover;margin:0;border-radius:8px}details button.icon.copy{background:#e8f6ee;color:#075e54}.acts{flex-wrap:wrap}
+.list select{width:100%;margin:8px 0 0}
 .list{border-top:2px dashed var(--line);padding:6px 0 16px;margin-top:18px}.list h3{font-size:15px;color:var(--navy);margin:8px 0 10px}.list input,.list textarea{margin-top:8px}.list textarea{min-height:60px}.item{display:flex;gap:8px;align-items:center;background:#f8fbff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.item span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
 @media(max-width:700px){main{padding:16px 12px 100px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.welcome{align-items:flex-start;flex-direction:column}#editor{grid-template-columns:1fr}.toolbar{flex-direction:column;align-items:stretch}.toolbar input{width:100%}header{padding:13px 15px}}
 </style></head><body>
@@ -134,7 +135,7 @@ function iconBtn(name,label,fn){
   return b;
 }
 // extra items the admin adds; each list is saved as soon as it changes
-const LISTS=[['Exam Results','list_results','Writing option: type the results','Year and exam, e.g. 2025 UCE','Results summary'],['Admissions','list_admissions','Add fees or requirements','Item, e.g. Uniform','Amount or details'],
+const LISTS=[['Home','list_links','Add link buttons','Button name, e.g. Pay fees','Web address, e.g. https://...'],['Exam Results','list_results','Writing option: type the results','Year and exam, e.g. 2025 UCE','Results summary'],['Admissions','list_admissions','Add fees or requirements','Item, e.g. Uniform','Amount or details'],
 ['Calendar','list_calendar','Add dates or events','Event','Date'],
 ['News','list_news','Add news','Headline','Details'],
 ['Leadership','list_people','Leader and staff profiles','Title, e.g. Head Teacher','Full name'],
@@ -181,6 +182,12 @@ function listEditor(key,title,l1,l2,raw){
       busy=false;
     }
     const next=items.slice();editing<0?next.push(item):next[editing]=item;store(next,reset);
+  }
+  // link buttons: pick a common destination, or type any web address
+  if(key==='list_links'){
+    const where=make('select',{},...[['','Choose where the button goes'],['apply.html','Application form'],['#admissions','Fees and admissions'],['#calendar','Term dates'],['#academics','Academics'],['#life','School life'],['#news','News'],['#contact','Contacts'],['school-rules.pdf','School rules']].map(([value,textContent])=>make('option',{value,textContent})));
+    where.setAttribute('aria-label','Where the button goes');where.onchange=()=>{if(where.value)two.value=where.value;where.value=''};
+    moreBox.append(where);
   }
   one.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
   function draw(){
