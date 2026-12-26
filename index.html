@@ -342,6 +342,9 @@ main img,section img{cursor:zoom-in}
 #performers .extra-item{flex:1 1 220px;max-width:300px;text-align:center;padding:20px 16px;border-radius:20px;border:3px solid #e0a800;background:linear-gradient(160deg,#0b2450,#16458f);color:#fff;box-shadow:0 8px 22px #0003;overflow-wrap:anywhere}
 #performers .extra-item strong{display:block;font-size:1.15rem;color:#ffd54a}#performers .extra-item span{display:block;color:#fff}
 #performers .star{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #ffd54a;margin:0 auto 12px}
+#contact .contact-item{cursor:pointer;transition:transform .12s}#contact .contact-item:active{transform:scale(.97)}
+#contact .contact-item:has(.fa-envelope) a::after,#contact .contact-item:has(.fa-clock)>div::after{display:table;margin-top:8px;padding:6px 14px;border-radius:30px;background:#fff;color:var(--i);font-weight:700;font-size:.875em}
+#contact .contact-item:has(.fa-envelope) a::after{content:"Tap to email"}#contact .contact-item:has(.fa-clock)>div::after{content:"Tap to call"}
 </style>
 </head>
 <body>
@@ -429,7 +432,7 @@ main img,section img{cursor:zoom-in}
 </div></section>
 </main>
 <footer><div class="container"><div class="row gy-3"><div class="col-md-6"><div class="fw-bold text-white">KASOKWE COMMUNITY HIGH SCHOOL</div><div class="small">Kaliro, Uganda</div></div>
-<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 28</div></div></div></footer>
+<div class="col-md-6 text-md-end small"><a href="#admissions">Admissions</a> · <a href="#calendar">Calendar</a> · <a href="#contact">Contact</a><br/>© <span id="year"></span> Kasokwe Community High School · Updated 24 Dec, version 29</div></div></div></footer>
 <a aria-label="Back to top" class="back-top" href="#home"><i class="fa-solid fa-arrow-up"></i></a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -680,6 +683,15 @@ addEventListener('scroll',()=>up.classList.toggle('on',scrollY>600),{passive:tru
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90)close();
   });
 })();
+</script>
+<script>
+// tapping anywhere on a contact card does that card's job
+document.getElementById('contact').addEventListener('click',e=>{
+  const card=e.target.closest('.contact-item');
+  if(!card||e.target.closest('a,button')||String(getSelection()))return;
+  const link=card.querySelector('a[href]')||(card.querySelector('.fa-clock')&&document.querySelector('#contact a[href^="tel:"]'));
+  if(link)link.click();
+});
 </script>
 </body>
 </html>
